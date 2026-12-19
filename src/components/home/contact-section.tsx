@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
 import {
   Mail,
   MapPin,
@@ -32,6 +33,8 @@ const contactInfo = [
 ];
 
 export default function ContactSection() {
+  const [sending, setSending] = useState(false);
+  const [contactMessage, setContactMessage] = useState("");
   return (
     <section
       id="contact"
@@ -118,11 +121,27 @@ export default function ContactSection() {
             </p>
 
             <form
-              onSubmit={(event) => {
+              onSubmit={async (event) => {
                 event.preventDefault();
-                alert(
-                  "Thank you for contacting BloodBridge! Message submission will be available soon."
-                );
+                setSending(true);
+                setContactMessage("");
+                const form = event.currentTarget;
+                const values = Object.fromEntries(new FormData(form).entries());
+                try {
+                  const response = await fetch((process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000") + "/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(values),
+                  });
+                  const result = await response.json();
+                  if (!response.ok || !result.success) throw new Error(result.message || "Message could not be sent.");
+                  setContactMessage(result.message);
+                  form.reset();
+                } catch (error) {
+                  setContactMessage(error instanceof Error ? error.message : "Message could not be sent.");
+                } finally {
+                  setSending(false);
+                }
               }}
               className="space-y-5"
             >
@@ -137,6 +156,7 @@ export default function ContactSection() {
 
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
                     placeholder="Enter your name"
                     required
@@ -154,6 +174,7 @@ export default function ContactSection() {
 
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
                     placeholder="Enter your email"
                     required
@@ -172,6 +193,7 @@ export default function ContactSection() {
 
                 <input
                   id="contact-subject"
+                  name="subject"
                   type="text"
                   placeholder="What is this message about?"
                   required
@@ -189,6 +211,7 @@ export default function ContactSection() {
 
                 <textarea
                   id="contact-message"
+                  name="message"
                   rows={5}
                   placeholder="Write your message here..."
                   required
@@ -196,8 +219,11 @@ export default function ContactSection() {
                 />
               </div>
 
+              {contactMessage && <p role="status" className="rounded-xl bg-[var(--primary-soft)] p-3 text-sm text-[var(--primary)]">{contactMessage}</p>}
+
               <button
                 type="submit"
+                disabled={sending}
                 className="flex w-full items-center justify-center gap-2 rounded-xl brand-gradient px-6 py-3.5 font-bold text-white transition hover:opacity-90 sm:w-auto"
               >
                 Send Message
