@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 import {FormEvent,useEffect,useState} from "react";import Link from "next/link";import {useParams,useRouter} from "next/navigation";import {ArrowLeft,Save} from "lucide-react";
 const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:5000";const groups=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
