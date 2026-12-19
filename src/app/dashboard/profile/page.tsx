@@ -3,6 +3,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { showToast } from "@/lib/toast";
 import Link from "next/link";
 import { ArrowLeft, Save, UserRound } from "lucide-react";
 
@@ -41,11 +42,12 @@ export default function ProfilePage() {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Profile update failed.");
       setMessage("Profile updated successfully.");
+      showToast("Your profile has been updated.", "success");
       const user = JSON.parse(localStorage.getItem("bloodbridge_user") || sessionStorage.getItem("bloodbridge_user") || "{}");
       const updated = { ...user, ...result.data };
       if (localStorage.getItem("bloodbridge_token")) localStorage.setItem("bloodbridge_user", JSON.stringify(updated));
       else sessionStorage.setItem("bloodbridge_user", JSON.stringify(updated));
-    } catch (err) { setError(err instanceof Error ? err.message : "Profile update failed."); }
+    } catch (err) { const message = err instanceof Error ? err.message : "Profile update failed."; setError(message); showToast(message, "error"); }
     finally { setSaving(false); }
   };
 
