@@ -62,7 +62,7 @@ if (!formData.name.trim() || !formData.email.trim() || !formData.password || !fo
   setError("Please complete all required fields.");
   return;
 }
-if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(formData.email)) {
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
   setError("Please enter a valid email address.");
   return;
 }
