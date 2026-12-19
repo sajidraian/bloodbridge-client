@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Activity, Droplets, HeartHandshake, LayoutDashboard, LogOut, PlusCircle, UserRound, Users, Wallet } from "lucide-react";
 
 type User = { id?: string; name?: string; email?: string; role?: string; avatar?: string };
@@ -19,6 +19,7 @@ function getSession() {
 
 export default function DashboardPage() {
   const router = useRouter();
+  const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
   const [donations, setDonations] = useState<Donation[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -92,14 +93,14 @@ export default function DashboardPage() {
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <div className="mx-auto flex min-h-screen max-w-[1600px]">
-        <aside className="hidden w-64 shrink-0 border-r border-[var(--border)] bg-[var(--surface)] p-5 md:flex md:flex-col">
-          <Link href="/" className="mb-10 flex items-center gap-2 text-xl font-black"><Droplets className="text-[var(--primary)]" />BloodBridge</Link>
-          <p className="mb-3 px-3 text-xs font-bold uppercase tracking-widest text-[var(--muted)]">Workspace</p>
-          <nav className="space-y-1">{nav.map(item => <Link key={item.href} href={item.href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]"><item.icon size={18}/>{item.label}</Link>)}</nav>
-          <button onClick={logout} className="mt-auto flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[var(--muted)] hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]"><LogOut size={18}/>Sign out</button>
+      <div className="flex min-h-[calc(100vh-76px)] w-full">
+        <aside className="fixed bottom-0 left-0 top-[76px] z-40 hidden w-64 shrink-0 overflow-y-auto border-r border-[var(--border)] bg-[var(--surface)] px-5 py-7 shadow-[8px_0_30px_rgba(15,23,42,0.03)] md:flex md:flex-col">
+          <Link href="/" className="mb-8 flex items-center gap-3 rounded-2xl px-3 py-3 transition hover:bg-[var(--surface-secondary)]"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)]"><Droplets size={22}/></span><span className="min-w-0"><span className="block text-base font-extrabold tracking-tight">BloodBridge</span><span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--muted)]">Every Drop Matters</span></span></Link>
+          <div className="mb-4 border-t border-[var(--border)] pt-6"><p className="px-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Workspace</p></div>
+          <nav aria-label="Dashboard navigation" className="space-y-1.5">{nav.map(item => { const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href + "/")); return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold transition-all duration-200 ${active ? "bg-[var(--primary-soft)] text-[var(--primary)] shadow-sm" : "text-[var(--muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--foreground)]"}`}><item.icon size={18} className={active ? "text-[var(--primary)]" : "text-[var(--muted)] group-hover:text-[var(--foreground)]"}/>{item.label}{active && <span className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-[var(--primary)]"/>}</Link>; })}</nav>
+          <div className="mt-auto border-t border-[var(--border)] pt-5"><button onClick={logout} className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold text-[var(--muted)] transition hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30"><LogOut size={18}/>Sign out</button></div>
         </aside>
-        <section className="min-w-0 flex-1 p-4 sm:p-7 lg:p-10">
+        <section className="min-w-0 w-full flex-1 p-4 sm:p-7 lg:p-10 md:ml-64">
           <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div><p className="text-sm font-semibold text-[var(--primary)]">BloodBridge Workspace</p><h1 className="mt-1 text-3xl font-black">Dashboard</h1></div>
             <div className="flex items-center gap-3">
