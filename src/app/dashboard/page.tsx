@@ -1,0 +1,110 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Activity, Droplets, HeartHandshake, LayoutDashboard, LogOut, PlusCircle, UserRound, Users, Wallet } from "lucide-react";
+
+type User = { id?: string; name?: string; email?: string; role?: string; avatar?: string };
+type Donation = { _id: string; recipientName: string; recipientDistrict: string; recipientUpazila: string; bloodGroup: string; donationDate: string; donationTime: string; status: string };
+type Stats = { totalUsers: number; totalDonationRequests: number; pendingRequests: number; totalFunding: number; totalDonors: number };
+
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+function getSession() {
+  const token = window.localStorage.getItem("bloodbridge_token") || window.sessionStorage.getItem("bloodbridge_token");
+  const raw = window.localStorage.getItem("bloodbridge_user") || window.sessionStorage.getItem("bloodbridge_user");
+  return { token, user: raw ? JSON.parse(raw) as User : null };
+}
+
+export default function DashboardPage() {
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
+  const [donations, setDonations] = useState<Donation[]>([]);
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const load = async () => {
+      const session = getSession();
+      if (!session.token) { router.replace("/login"); return; }
+      setUser(session.user);
+      const headers = { Authorization: `Bearer ${session.token}` };
+      try {
+        const meResponse = await fetch(`${API}/api/auth/me`, { headers });
+        if (!meResponse.ok) throw new Error("Your session has expired. Please sign in again.");
+        const me = await meResponse.json();
+        if (me.user) setUser(me.user);
+        if (session.user?.role === "admin" || session.user?.role === "volunteer") {
+          const statsResponse = await fetch(`${API}/api/stats`, { headers });
+          if (statsResponse.ok) {
+            const result = await statsResponse.json();
+            if (result.success) setStats(result.data);
+          }
+        } else {
+          const requestResponse = await fetch(`${API}/api/donations/my`, { headers });
+          if (requestResponse.ok) {
+            const result = await requestResponse.json();
+            if (result.success) setDonations(Array.isArray(result.data) ? result.data.slice(0, 3) : []);
+          }
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Unable to load dashboard.");
+      } finally { setLoading(false); }
+    };
+    void load();
+  }, [router]);
+
+  const logout = () => {
+    window.localStorage.removeItem("bloodbridge_token");
+    window.localStorage.removeItem("bloodbridge_user");
+    window.sessionStorage.removeItem("bloodbridge_token");
+    window.sessionStorage.removeItem("bloodbridge_user");
+    router.replace("/login");
+  };
+
+  const isStaff = user?.role === "admin" || user?.role === "volunteer";
+  const nav = [
+    { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+    { href: "/dashboard/profile", label: "My Profile", icon: UserRound },
+    ...(!isStaff ? [{ href: "/dashboard/create-donation-request", label: "Create Request", icon: PlusCircle }, { href: "/dashboard/my-donation-requests", label: "My Requests", icon: Droplets }] : []),
+    ...(user?.role === "admin" ? [{ href: "/dashboard/all-users", label: "All Users", icon: Users }, { href: "/dashboard/all-blood-donation-request", label: "All Requests", icon: Activity }] : []),
+  ];
+
+  return (
+    <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+      <div className="mx-auto flex min-h-screen max-w-[1600px]">
+        <aside className="hidden w-64 shrink-0 border-r border-[var(--border)] bg-[var(--surface)] p-5 md:flex md:flex-col">
+          <Link href="/" className="mb-10 flex items-center gap-2 text-xl font-black"><Droplets className="text-[var(--primary)]" />BloodBridge</Link>
+          <p className="mb-3 px-3 text-xs font-bold uppercase tracking-widest text-[var(--muted)]">Workspace</p>
+          <nav className="space-y-1">{nav.map(item => <Link key={item.href} href={item.href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]"><item.icon size={18}/>{item.label}</Link>)}</nav>
+          <button onClick={logout} className="mt-auto flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[var(--muted)] hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]"><LogOut size={18}/>Sign out</button>
+        </aside>
+        <section className="min-w-0 flex-1 p-4 sm:p-7 lg:p-10">
+          <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <div><p className="text-sm font-semibold text-[var(--primary)]">BloodBridge Workspace</p><h1 className="mt-1 text-3xl font-black">Dashboard</h1></div>
+            <div className="flex items-center gap-3">
+              <Link href="/" className="rounded-xl border border-[var(--border)] px-4 py-2 text-sm font-semibold">Visit website</Link>
+              <button onClick={logout} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white md:hidden">Sign out</button>
+            </div>
+          </header>
+          {loading ? <div className="surface p-8 text-[var(--muted)]">Loading your dashboard…</div> : error ? <div role="alert" className="rounded-2xl border border-red-300 bg-red-50 p-5 text-red-700">{error}</div> : <>
+            <div className="mb-8 rounded-3xl bg-gradient-to-r from-red-700 to-rose-500 p-7 text-white shadow-lg sm:p-9">
+              <p className="text-sm font-semibold text-white/80">{isStaff ? `${user?.role} control panel` : "Your donor space"}</p>
+              <h2 className="mt-2 text-2xl font-black sm:text-3xl">Welcome{user?.name ? `, ${user.name}` : " to BloodBridge"}!</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-white/85">Thank you for being part of a community that connects blood donors with people who need support.</p>
+              {!isStaff && <Link href="/dashboard/create-donation-request" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-red-700"><PlusCircle size={18}/>Create donation request</Link>}
+            </div>
+            {isStaff ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {[{label:"Total users",value:stats?.totalUsers ?? 0,icon:Users},{label:"Donors",value:stats?.totalDonors ?? 0,icon:HeartHandshake},{label:"Donation requests",value:stats?.totalDonationRequests ?? 0,icon:Droplets},{label:"Total funding",value:`৳${(stats?.totalFunding ?? 0).toLocaleString()}`,icon:Wallet}].map(card => <div key={card.label} className="surface p-5"><card.icon className="mb-4 text-[var(--primary)]" size={24}/><p className="text-sm text-[var(--muted)]">{card.label}</p><p className="mt-1 text-2xl font-black">{card.value}</p></div>)}
+            </div> : <div className="surface overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] p-5"><div><h3 className="text-lg font-extrabold">Recent donation requests</h3><p className="text-sm text-[var(--muted)]">Your latest requests</p></div><Link href="/dashboard/my-donation-requests" className="text-sm font-bold text-[var(--primary)]">View all</Link></div>
+              {donations.length ? <div className="overflow-x-auto"><table className="w-full min-w-[650px] text-left text-sm"><thead className="bg-[var(--surface-secondary)] text-[var(--muted)]"><tr><th className="p-4">Recipient</th><th className="p-4">Location</th><th className="p-4">Blood group</th><th className="p-4">Date</th><th className="p-4">Status</th></tr></thead><tbody>{donations.map(item=><tr key={item._id} className="border-t border-[var(--border)]"><td className="p-4 font-semibold">{item.recipientName}</td><td className="p-4">{item.recipientUpazila}, {item.recipientDistrict}</td><td className="p-4 font-bold text-[var(--primary)]">{item.bloodGroup}</td><td className="p-4">{new Date(item.donationDate).toLocaleDateString()}</td><td className="p-4 capitalize">{item.status}</td></tr>)}</tbody></table></div> : <div className="p-10 text-center"><Droplets className="mx-auto mb-3 text-[var(--muted)]" size={32}/><p className="font-bold">No donation requests yet</p><p className="mt-1 text-sm text-[var(--muted)]">Create a request when someone needs blood support.</p><Link href="/dashboard/create-donation-request" className="mt-4 inline-flex rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-bold text-white">Create your first request</Link></div>}
+            </div>}
+            <div className="mt-6 grid gap-4 sm:grid-cols-2"><Link href="/dashboard/profile" className="surface flex items-center gap-4 p-5 hover:border-[var(--primary)]"><UserRound className="text-[var(--primary)]"/><div><p className="font-bold">My profile</p><p className="text-sm text-[var(--muted)]">View and update your account information</p></div></Link><Link href="/donation-requests" className="surface flex items-center gap-4 p-5 hover:border-[var(--primary)]"><Droplets className="text-[var(--primary)]"/><div><p className="font-bold">Browse donation requests</p><p className="text-sm text-[var(--muted)]">See people currently looking for donors</p></div></Link></div>
+          </>}
+        </section>
+      </div>
+    </main>
+  );
+}
