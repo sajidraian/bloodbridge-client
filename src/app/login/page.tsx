@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -21,7 +22,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
 
@@ -40,7 +41,27 @@ export default function LoginPage() {
       return;
     }
 
-    setError("Login authentication will be connected soon.");
+    setIsLoading(true);
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+      const response = await fetch(apiUrl + "/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.token) {
+        throw new Error(result.message || "Unable to sign in. Please try again.");
+      }
+      const storage = rememberMe ? window.localStorage : window.sessionStorage;
+      storage.setItem("bloodbridge_token", result.token);
+      storage.setItem("bloodbridge_user", JSON.stringify(result.data));
+      router.push("/dashboard");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -233,10 +254,11 @@ export default function LoginPage() {
               {/* Submit */}
               <button
                 type="submit"
+                disabled={isLoading}
                 className="brand-gradient flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold text-white transition hover:opacity-90"
               >
-                Sign In
-                <ArrowRight size={19} />
+                {isLoading ? "Signing In..." : "Sign In"}
+                {!isLoading && <ArrowRight size={19} />}
               </button>
             </form>
 
