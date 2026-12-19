@@ -4,11 +4,16 @@ import Link from "next/link";
 import {
   Heart,
   Droplets,
-  Instagram,
-  Linkedin,
-  Facebook,
   ArrowUp,
 } from "lucide-react";
+
+function SocialIcon({ name }: { name: string }) {
+  const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true as const };
+  if (name === "Instagram") return <svg {...common}><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>;
+  if (name === "LinkedIn") return <svg {...common}><path d="M5 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0 0-5ZM3 10h4v11H3zM10 10h3.8v1.5h.1A4.2 4.2 0 0 1 17.7 9c4 0 4.8 2.6 4.8 6V21h-4v-5.3c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21h-4z"/></svg>;
+  if (name === "Facebook") return <svg {...common}><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.8v8z"/></svg>;
+  return <svg {...common}><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.9 5.8 22H2.6l7.3-8.4L2.2 2h6.5l4.5 6.7zm-1.1 18h1.7L7.7 3.9H5.9z"/></svg>;
+}
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -50,11 +55,11 @@ export default function Footer() {
 
             <div className="flex items-center gap-3">
               {[
-                { name: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X_URL, icon: "X" },
-                { name: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM_URL, Icon: Instagram },
-                { name: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL, Icon: Linkedin },
-                { name: "Facebook", href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_URL, Icon: Facebook },
-              ].map(({ name, href, Icon, icon }) => (
+                { name: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X_URL },
+                { name: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM_URL },
+                { name: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL },
+                { name: "Facebook", href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_URL },
+              ].map(({ name, href }) => (
                 <a
                   key={name}
                   href={href || undefined}
@@ -65,7 +70,7 @@ export default function Footer() {
                   title={href ? name : `Set NEXT_PUBLIC_SOCIAL_${name.toUpperCase()}_URL to enable`}
                   className={`flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] transition ${href ? "text-[var(--muted)] hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-white" : "cursor-not-allowed text-[var(--muted)]/50"}`}
                 >
-                  {Icon ? <Icon size={18} /> : <span className="text-sm font-black">{icon}</span>}
+                  <SocialIcon name={name} />
                 </a>
               ))}
             </div>
