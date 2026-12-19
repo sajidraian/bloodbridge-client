@@ -3,6 +3,7 @@ import "./globals.css";
 
 import ThemeProvider from "@/components/theme-provider";
 import Navbar from "@/components/navbar";
+import ToastProvider from "@/components/toast-provider";
 
 export const metadata: Metadata = {
   title: {
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body className="min-h-screen antialiased">
         <ThemeProvider>
           <Navbar />
+          <ToastProvider />
           {children}
         </ThemeProvider>
       </body>
