@@ -56,8 +56,12 @@ export default function LoginPage() {
         throw new Error(result.message || "Unable to sign in. Please try again.");
       }
       const storage = rememberMe ? window.localStorage : window.sessionStorage;
+      const otherStorage = rememberMe ? window.sessionStorage : window.localStorage;
+      otherStorage.removeItem("bloodbridge_token");
+      otherStorage.removeItem("bloodbridge_user");
       storage.setItem("bloodbridge_token", result.token);
       storage.setItem("bloodbridge_user", JSON.stringify(result.data));
+      window.dispatchEvent(new Event("bloodbridge-auth-change"));
       router.push("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
