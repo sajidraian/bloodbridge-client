@@ -226,8 +226,8 @@ export default function ContactSection() {
                 disabled={sending}
                 className="flex w-full items-center justify-center gap-2 rounded-xl brand-gradient px-6 py-3.5 font-bold text-white transition hover:opacity-90 sm:w-auto"
               >
-                Send Message
-                <Send size={18} />
+                {sending ? "Sending..." : "Send Message"}
+                {!sending && <Send size={18} />}
               </button>
             </form>
           </motion.div>
