@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
-import {useCallback,useEffect,useState} from "react";import Link from "next/link";import {useRouter} from "next/navigation";import {ArrowLeft,ShieldCheck,UserRound} from "lucide-react";
+import {useCallback,useEffect,useState} from "react";import Link from "next/link";import {useRouter} from "next/navigation";import {ArrowLeft,UserRound} from "lucide-react";
 const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:5000";type Person={_id:string;name:string;email:string;avatar?:string;role:string;status:string};
 export default function AllUsers(){const router=useRouter();const [rows,setRows]=useState<Person[]>([]);const [filter,setFilter]=useState("all");const [error,setError]=useState("");const [loading,setLoading]=useState(true);const token=()=>localStorage.getItem("bloodbridge_token")||sessionStorage.getItem("bloodbridge_token");
 const load=useCallback(async()=>{const t=token();if(!t){router.replace("/login");return;}try{const r=await fetch(API+"/api/admin/users"+(filter==="all"?"":"?status="+filter),{headers:{Authorization:"Bearer "+t}});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||"Admin access required");setRows(d.data||[]);}catch(e){setError(e instanceof Error?e.message:"Unable to load users");}finally{setLoading(false);}},[filter,router]);useEffect(()=>{void load();},[load]);
