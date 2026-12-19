@@ -15,13 +15,13 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email Us",
-    value: "support@bloodbridge.com",
+    value: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "Support email to be configured",
     description: "Send us your questions anytime.",
   },
   {
     icon: Phone,
     title: "Call Us",
-    value: "Contact information coming soon",
+    value: process.env.NEXT_PUBLIC_CONTACT_PHONE || "Contact number to be configured",
     description: "Our support team is here to help.",
   },
   {
