@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 import {useCallback,useEffect,useState} from "react";import Link from "next/link";import {useRouter} from "next/navigation";import {ArrowLeft,ShieldCheck,UserRound} from "lucide-react";
 const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:5000";type Person={_id:string;name:string;email:string;avatar?:string;role:string;status:string};
