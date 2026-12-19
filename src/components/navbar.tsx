@@ -4,6 +4,7 @@ import Link from "next/link";import Image from "next/image";import {useRouter} f
 import {AnimatePresence,motion} from "framer-motion";
 import {Droplet,Menu,X,ArrowUpRight,HeartHandshake,UserRound,LogOut,LayoutDashboard,Wallet} from "lucide-react";
 import ThemeToggle from "./theme-toggle";
+import { showToast } from "@/lib/toast";
 type SessionUser={name?:string;avatar?:string;role?:string};
 const navigation=[{name:"Home",href:"/"},{name:"Donation Requests",href:"/donation-requests"},{name:"Find Donors",href:"/search"},{name:"About Us",href:"/about"}];
 export default function Navbar(){
@@ -11,7 +12,7 @@ export default function Navbar(){
  const [mobileOpen,setMobileOpen]=useState(false);const [user,setUser]=useState<SessionUser|null>(null);const [menu,setMenu]=useState(false);
  useEffect(()=>{const syncUser=()=>{const raw=localStorage.getItem("bloodbridge_token")?localStorage.getItem("bloodbridge_user"):sessionStorage.getItem("bloodbridge_user");if(raw){try{setUser(JSON.parse(raw));}catch{setUser(null);}}else setUser(null);};syncUser();window.addEventListener("bloodbridge-auth-change",syncUser);return()=>window.removeEventListener("bloodbridge-auth-change",syncUser);},[]);
  const visibleNavigation = user ? [...navigation, { name: "Funding", href: "/funding" }] : navigation;
- const logout=()=>{localStorage.removeItem("bloodbridge_token");localStorage.removeItem("bloodbridge_user");sessionStorage.removeItem("bloodbridge_token");sessionStorage.removeItem("bloodbridge_user");setUser(null);setMenu(false);router.push("/");};
+ const logout=()=>{localStorage.removeItem("bloodbridge_token");localStorage.removeItem("bloodbridge_user");sessionStorage.removeItem("bloodbridge_token");sessionStorage.removeItem("bloodbridge_user");setUser(null);setMenu(false);showToast("You have been signed out successfully.","success");router.push("/");};
  return <motion.header initial={{y:-80,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.55,ease:"easeOut"}} className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-xl"><nav className="container-shell flex h-[76px] items-center justify-between gap-4">
  <Link href="/" className="flex shrink-0 items-center gap-2.5"><span className="brand-gradient flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg"><Droplet size={25} fill="white"/></span><span className="text-xl font-extrabold tracking-tight">Blood<span className="text-[var(--primary)]">Bridge</span><small className="block text-[9px] font-semibold uppercase tracking-[.2em] text-[var(--muted)]">Every Drop Matters</small></span></Link>
  <div className="hidden items-center gap-1 xl:flex">{visibleNavigation.map((item,i)=><motion.div key={item.name} initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} transition={{delay:i*.05}}><Link href={item.href} className="rounded-full px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]">{item.name}</Link></motion.div>)}</div>
