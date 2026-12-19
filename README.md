@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BloodBridge Client
 
-## Getting Started
+BloodBridge is a responsive blood-donation community platform built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+## Features
+- Donor registration and JWT-based login
+- Role-aware dashboard for donors, volunteers, and administrators
+- Editable donor profile
+- Create, edit, delete, filter, and track donation requests
+- Public pending-request directory and protected request details
+- Donor search by blood group and location
+- Admin user and role management
+- Volunteer request-status management
+- SSLCommerz funding checkout and verified contribution history
+- Blood donation information assistant (AI endpoint with a safe knowledge-base fallback)
+- Contact form connected to the backend
+- Responsive layouts and light/dark theme support
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Run locally
+1. Install dependencies: `npm ci`
+2. Create `.env.local` and set `NEXT_PUBLIC_API_URL=http://localhost:5000`
+3. Start the app: `npm run dev`
+4. Open [http://localhost:3000](http://localhost:3000)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quality checks
+- `npm run lint`
+- `npm run build`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+GitHub Actions runs both checks on pushes to `main`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Backend configuration
+The backend must be running and reachable from the browser. Payment callbacks require a publicly reachable backend URL and valid SSLCommerz sandbox/live credentials. The AI assistant uses the backend knowledge-base fallback unless an `OPENAI_API_KEY` is configured on the server.
