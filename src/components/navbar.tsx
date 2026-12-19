@@ -7,7 +7,8 @@ import {Droplet,Menu,X,ArrowUpRight,HeartHandshake,UserRound,LogOut,LayoutDashbo
 import ThemeToggle from "./theme-toggle";
 type SessionUser={name?:string;avatar?:string;role?:string};
 const navigation=[{name:"Home",href:"/"},{name:"Donation Requests",href:"/donation-requests"},{name:"Find Donors",href:"/search"},{name:"Funding",href:"/funding"},{name:"About Us",href:"/#about"}];
-export default function Navbar(){\n const router=useRouter();
+export default function Navbar(){
+ const router=useRouter();
  const [mobileOpen,setMobileOpen]=useState(false);const [user,setUser]=useState<SessionUser|null>(null);const [menu,setMenu]=useState(false);
  useEffect(()=>{const raw=localStorage.getItem("bloodbridge_user")||sessionStorage.getItem("bloodbridge_user");if(raw){try{setUser(JSON.parse(raw));}catch{setUser(null);}}},[]);
  const logout=()=>{localStorage.removeItem("bloodbridge_token");localStorage.removeItem("bloodbridge_user");sessionStorage.removeItem("bloodbridge_token");sessionStorage.removeItem("bloodbridge_user");setUser(null);setMenu(false);router.push("/");};
