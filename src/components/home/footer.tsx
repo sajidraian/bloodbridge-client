@@ -55,10 +55,10 @@ export default function Footer() {
 
             <div className="flex items-center gap-3">
               {[
-                { name: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X_URL },
-                { name: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM_URL },
-                { name: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL },
-                { name: "Facebook", href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_URL },
+                { name: "X", href: "https://x.com/i/flow/login" },
+                { name: "Instagram", href: "https://www.instagram.com/accounts/login/" },
+                { name: "LinkedIn", href: "https://www.linkedin.com/login" },
+                { name: "Facebook", href: "https://www.facebook.com/login/" },
               ].map(({ name, href }) => (
                 <a
                   key={name}
@@ -66,9 +66,8 @@ export default function Footer() {
                   target={href ? "_blank" : undefined}
                   rel={href ? "noopener noreferrer" : undefined}
                   aria-label={name}
-                  aria-disabled={!href}
-                  title={href ? name : `Set NEXT_PUBLIC_SOCIAL_${name.toUpperCase()}_URL to enable`}
-                  className={`flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] transition ${href ? "text-[var(--muted)] hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-white" : "cursor-not-allowed text-[var(--muted)]/50"}`}
+                  title={name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-white"
                 >
                   <SocialIcon name={name} />
                 </a>
