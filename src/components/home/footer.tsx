@@ -4,9 +4,9 @@ import Link from "next/link";
 import {
   Heart,
   Droplets,
-  Globe,
-  MessageCircle,
-  Users,
+  Instagram,
+  Linkedin,
+  Facebook,
   ArrowUp,
 } from "lucide-react";
 
@@ -14,8 +14,8 @@ const quickLinks = [
   { label: "Home", href: "/" },
   { label: "Donation Requests", href: "/donation-requests" },
   { label: "Find Donors", href: "/search" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/#contact" },
 ];
 
 const supportLinks = [
@@ -48,18 +48,27 @@ export default function Footer() {
               easier through a caring and connected community.
             </p>
 
-           <div className="flex items-center gap-3">
-  {[Globe, MessageCircle, Users].map((Icon, index) => (
-    <a
-      key={index}
-      href="#contact"
-      aria-label={`Community link ${index + 1}`}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-white"
-    >
-      <Icon size={18} />
-    </a>
-  ))}
-</div>
+            <div className="flex items-center gap-3">
+              {[
+                { name: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X_URL, icon: "X" },
+                { name: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM_URL, Icon: Instagram },
+                { name: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL, Icon: Linkedin },
+                { name: "Facebook", href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_URL, Icon: Facebook },
+              ].map(({ name, href, Icon, icon }) => (
+                <a
+                  key={name}
+                  href={href || undefined}
+                  target={href ? "_blank" : undefined}
+                  rel={href ? "noopener noreferrer" : undefined}
+                  aria-label={name}
+                  aria-disabled={!href}
+                  title={href ? name : `Set NEXT_PUBLIC_SOCIAL_${name.toUpperCase()}_URL to enable`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] transition ${href ? "text-[var(--muted)] hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-white" : "cursor-not-allowed text-[var(--muted)]/50"}`}
+                >
+                  {Icon ? <Icon size={18} /> : <span className="text-sm font-black">{icon}</span>}
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Quick Links */}
