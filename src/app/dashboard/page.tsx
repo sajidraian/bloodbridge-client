@@ -11,8 +11,9 @@ type Stats = { totalUsers: number; totalDonationRequests: number; pendingRequest
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 function getSession() {
-  const token = window.localStorage.getItem("bloodbridge_token") || window.sessionStorage.getItem("bloodbridge_token");
-  const raw = window.localStorage.getItem("bloodbridge_user") || window.sessionStorage.getItem("bloodbridge_user");
+  const localToken = window.localStorage.getItem("bloodbridge_token");
+  const token = localToken || window.sessionStorage.getItem("bloodbridge_token");
+  const raw = localToken ? window.localStorage.getItem("bloodbridge_user") : window.sessionStorage.getItem("bloodbridge_user");
   return { token, user: raw ? JSON.parse(raw) as User : null };
 }
 
