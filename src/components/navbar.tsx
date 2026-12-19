@@ -10,7 +10,7 @@ const navigation=[{name:"Home",href:"/"},{name:"Donation Requests",href:"/donati
 export default function Navbar(){
  const router=useRouter();
  const [mobileOpen,setMobileOpen]=useState(false);const [user,setUser]=useState<SessionUser|null>(null);const [menu,setMenu]=useState(false);
- useEffect(()=>{const raw=localStorage.getItem("bloodbridge_user")||sessionStorage.getItem("bloodbridge_user");if(raw){try{setUser(JSON.parse(raw));}catch{setUser(null);}}},[]);
+ useEffect(()=>{const syncUser=()=>{const raw=localStorage.getItem("bloodbridge_token")?localStorage.getItem("bloodbridge_user"):sessionStorage.getItem("bloodbridge_user");if(raw){try{setUser(JSON.parse(raw));}catch{setUser(null);}}else setUser(null);};syncUser();window.addEventListener("bloodbridge-auth-change",syncUser);return()=>window.removeEventListener("bloodbridge-auth-change",syncUser);},[]);
  const visibleNavigation = user ? [...navigation, { name: "Funding", href: "/funding" }] : navigation;
  const logout=()=>{localStorage.removeItem("bloodbridge_token");localStorage.removeItem("bloodbridge_user");sessionStorage.removeItem("bloodbridge_token");sessionStorage.removeItem("bloodbridge_user");setUser(null);setMenu(false);router.push("/");};
  return <motion.header initial={{y:-80,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.55,ease:"easeOut"}} className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-xl"><nav className="container-shell flex h-[76px] items-center justify-between gap-4">
