@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -51,52 +52,44 @@ setFormData((previous) => ({
 
 };
 
-const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 event.preventDefault();
 setError("");
 setSuccess("");
-
-if (
-  !formData.name.trim() ||
-  !formData.email.trim() ||
-  !formData.password ||
-  !formData.district.trim() ||
-  !formData.upazila.trim() ||
-  !formData.bloodGroup
-) {
+if (!formData.name.trim() || !formData.email.trim() || !formData.password || !formData.district.trim() || !formData.upazila.trim() || !formData.bloodGroup) {
   setError("Please complete all required fields.");
   return;
 }
-
-if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(formData.email)) {
   setError("Please enter a valid email address.");
   return;
 }
-
 if (formData.password.length < 6) {
   setError("Password must contain at least 6 characters.");
   return;
 }
-
-if (
-  formData.avatar.trim() &&
-  !/^https?:\/\/.+/i.test(formData.avatar)
-) {
+if (formData.avatar.trim() && !/^https?:\\/\\/.+/i.test(formData.avatar)) {
   setError("Please enter a valid avatar URL.");
   return;
 }
-
-setSuccess(
-  "Registration form validated! Backend authentication will be connected soon."
-);
-
-console.log("Registration data:", {
-  ...formData,
-  role: "donor",
-  status: "active",
-});
-
-};
+setIsLoading(true);
+try {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+  const response = await fetch(apiUrl + "/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...formData, email: formData.email.trim().toLowerCase(), role: "donor" }),
+  });
+  const result = await response.json();
+  if (!response.ok || !result.success) throw new Error(result.message || "Registration failed. Please try again.");
+  setSuccess("Account created successfully. Redirecting you to sign in...");
+  window.setTimeout(() => router.push("/login"), 1200);
+} catch (err) {
+  setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+} finally {
+  setIsLoading(false);
+}
+}
 
 return (
 <main className="ambient-glow flex min-h-[calc(100vh-80px)] items-center justify-center px-4 py-14 sm:py-20">
@@ -391,10 +384,11 @@ return (
           {/* Submit */}
           <button
             type="submit"
+            disabled={isLoading}
             className="brand-gradient flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold text-white transition hover:opacity-90"
           >
-            Create Account
-            <ArrowRight size={19} />
+            {isLoading ? "Creating Account..." : "Create Account"}
+            {!isLoading && <ArrowRight size={19} />}
           </button>
 
           <p className="text-center text-xs leading-5 text-[var(--muted)]">
