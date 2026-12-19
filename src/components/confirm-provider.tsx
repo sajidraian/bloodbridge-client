@@ -9,6 +9,11 @@ type PendingConfirm = ConfirmOptions & { resolve: (value: boolean) => void };
 export default function ConfirmProvider() {
   const [pending, setPending] = useState<PendingConfirm | null>(null);
 
+  const close = useCallback((confirmed: boolean) => {
+    pending?.resolve(confirmed);
+    setPending(null);
+  }, [pending]);
+
   useEffect(() => {
     const handleConfirm = (event: Event) => {
       const detail = (event as CustomEvent<PendingConfirm>).detail;
@@ -18,11 +23,6 @@ export default function ConfirmProvider() {
     return () => window.removeEventListener("bloodbridge-confirm", handleConfirm);
   }, []);
 
-  const close = useCallback((confirmed: boolean) => {
-    pending?.resolve(confirmed);
-    setPending(null);
-  }, [pending, close]);
-
   useEffect(() => {
     if (!pending) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -30,7 +30,7 @@ export default function ConfirmProvider() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [pending]);
+  }, [pending, close]);
 
   if (!pending) return null;
 
