@@ -4,6 +4,7 @@ import "./globals.css";
 import ThemeProvider from "@/components/theme-provider";
 import Navbar from "@/components/navbar";
 import ToastProvider from "@/components/toast-provider";
+import ConfirmProvider from "@/components/confirm-provider";
 
 export const metadata: Metadata = {
   title: {
@@ -25,6 +26,7 @@ export default function RootLayout({
         <ThemeProvider>
           <Navbar />
           <ToastProvider />
+          <ConfirmProvider />
           {children}
         </ThemeProvider>
       </body>
