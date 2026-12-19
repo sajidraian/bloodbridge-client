@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AlertTriangle, X } from "lucide-react";
 import type { ConfirmOptions } from "@/lib/confirm";
 
@@ -18,10 +18,10 @@ export default function ConfirmProvider() {
     return () => window.removeEventListener("bloodbridge-confirm", handleConfirm);
   }, []);
 
-  const close = (confirmed: boolean) => {
+  const close = useCallback((confirmed: boolean) => {
     pending?.resolve(confirmed);
     setPending(null);
-  };
+  }, [pending, close]);
 
   useEffect(() => {
     if (!pending) return;
