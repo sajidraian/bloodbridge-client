@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   Heart,
@@ -116,13 +118,14 @@ export default function Footer() {
             for humanity
           </p>
 
-          <Link
-            href="#"
+          <button
+            type="button"
             aria-label="Back to top"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--primary-soft)] text-[var(--primary)] transition hover:bg-[var(--primary)] hover:text-white"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--primary-soft)] text-[var(--primary)] transition hover:bg-[var(--primary)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
           >
             <ArrowUp size={19} />
-          </Link>
+          </button>
         </div>
       </div>
     </footer>
