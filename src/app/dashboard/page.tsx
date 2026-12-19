@@ -34,7 +34,7 @@ export default function DashboardPage() {
         const meResponse = await fetch(`${API}/api/auth/me`, { headers });
         if (!meResponse.ok) throw new Error("Your session has expired. Please sign in again.");
         const me = await meResponse.json();
-        if (me.user) setUser(me.user);
+        if (me.user) setUser((current) => ({ ...(current || {}), ...me.user }));
         if (session.user?.role === "admin" || session.user?.role === "volunteer") {
           const statsResponse = await fetch(`${API}/api/stats`, { headers });
           if (statsResponse.ok) {
