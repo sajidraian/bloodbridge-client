@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { showToast } from "@/lib/toast";
+import { confirmAction } from "@/lib/confirm";
 import { Activity, Droplets, HeartHandshake, LayoutDashboard, LogOut, PlusCircle, UserRound, Users, Wallet } from "lucide-react";
 
 type User = { id?: string; name?: string; email?: string; role?: string; avatar?: string };
@@ -59,20 +60,22 @@ export default function DashboardPage() {
   }, [router]);
 
   const updateRequestStatus = async (id: string, status: "done" | "canceled") => {
-    if (!window.confirm(status === "done" ? "Mark this request as completed?" : "Cancel this request?")) return;
+    const confirmed = await confirmAction({ title: status === "done" ? "Complete donation request?" : "Cancel donation request?", message: status === "done" ? "Please confirm that this donation request has been completed." : "Are you sure you want to cancel this donation request?", confirmText: status === "done" ? "Mark completed" : "Cancel request", danger: status === "canceled" });
+    if (!confirmed) return;
     const token = window.localStorage.getItem("bloodbridge_token") || window.sessionStorage.getItem("bloodbridge_token");
     const response = await fetch(`${API}/api/donations/${id}/status`, { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ status }) });
     const result = await response.json();
-    if (!response.ok || !result.success) { setError(result.message || "Unable to update request."); return; }
+    if (!response.ok || !result.success) { const message = result.message || "Unable to update request."; setError(message); showToast(message, "error"); return; }
     setDonations(current => current.map(item => item._id === id ? { ...item, status } : item));
     showToast(status === "done" ? "Donation request marked as completed." : "Donation request canceled.", "success");
   };
   const deleteRequest = async (id: string) => {
-    if (!window.confirm("Delete this pending request?")) return;
+    const confirmed = await confirmAction({ title: "Delete donation request?", message: "This pending request will be permanently deleted. This action cannot be undone.", confirmText: "Delete request", danger: true });
+    if (!confirmed) return;
     const token = window.localStorage.getItem("bloodbridge_token") || window.sessionStorage.getItem("bloodbridge_token");
     const response = await fetch(`${API}/api/donations/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
     const result = await response.json();
-    if (!response.ok || !result.success) { setError(result.message || "Unable to delete request."); return; }
+    if (!response.ok || !result.success) { const message = result.message || "Unable to delete request."; setError(message); showToast(message, "error"); return; }
     setDonations(current => current.filter(item => item._id !== id));
     showToast("Donation request deleted successfully.", "success");
   };
