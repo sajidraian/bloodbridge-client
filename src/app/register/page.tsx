@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { showToast } from "@/lib/toast";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -85,9 +86,12 @@ try {
   const result = await response.json();
   if (!response.ok || !result.success) throw new Error(result.message || "Registration failed. Please try again.");
   setSuccess("Account created successfully. Redirecting you to sign in...");
+  showToast("Account created successfully! Please sign in.", "success");
   window.setTimeout(() => router.push("/login"), 1200);
 } catch (err) {
-  setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+  const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+  setError(message);
+  showToast(message, "error");
 } finally {
   setIsLoading(false);
 }
