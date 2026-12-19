@@ -27,6 +27,7 @@ function applyTheme(theme: Theme) {
       window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   document.documentElement.classList.toggle("dark", isDark);
+
   document.documentElement.style.colorScheme = isDark
     ? "dark"
     : "light";
@@ -47,50 +48,32 @@ export default function ThemeProvider({
 }: {
   children: ReactNode;
 }) {
-  const [theme, setThemeState] = useState<Theme>("system");
-  const [mounted, setMounted] = useState(false);
+  const [theme, setTheme] = useState<Theme>("system");
 
+  // Apply theme and save preference
   useEffect(() => {
-    const savedTheme = localStorage.getItem("bloodbridge-theme");
-
-    if (
-      savedTheme === "light" ||
-      savedTheme === "dark" ||
-      savedTheme === "system"
-    ) {
-      setThemeState(savedTheme);
-    }
-
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-
     applyTheme(theme);
-
     localStorage.setItem("bloodbridge-theme", theme);
-  }, [theme, mounted]);
+  }, [theme]);
 
+  // Listen for system theme changes
   useEffect(() => {
-    if (!mounted || theme !== "system") return;
+    if (theme !== "system") return;
 
     const mediaQuery = window.matchMedia(
       "(prefers-color-scheme: dark)"
     );
 
-    const handleChange = () => applyTheme("system");
+    const handleChange = () => {
+      applyTheme("system");
+    };
 
     mediaQuery.addEventListener("change", handleChange);
 
     return () => {
       mediaQuery.removeEventListener("change", handleChange);
     };
-  }, [theme, mounted]);
-
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-  };
+  }, [theme]);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
