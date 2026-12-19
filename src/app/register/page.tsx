@@ -70,7 +70,7 @@ if (formData.password.length < 6) {
   setError("Password must contain at least 6 characters.");
   return;
 }
-if (formData.avatar.trim() && !/^https?:\\/\\/.+/i.test(formData.avatar)) {
+if (formData.avatar.trim() && !/^https?:\/\/.+/i.test(formData.avatar)) {
   setError("Please enter a valid avatar URL.");
   return;
 }
