@@ -1,0 +1,67 @@
+"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft, Save, UserRound } from "lucide-react";
+
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const groups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+type Profile = { name: string; email: string; avatar?: string; bloodGroup: string; district: string; upazila: string };
+
+export default function ProfilePage() {
+  const router = useRouter();
+  const [profile, setProfile] = useState<Profile>({ name: "", email: "", avatar: "", bloodGroup: "", district: "", upazila: "" });
+  const [token, setToken] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("bloodbridge_token") || sessionStorage.getItem("bloodbridge_token");
+    if (!storedToken) { router.replace("/login"); return; }
+    setToken(storedToken);
+    fetch(`${API}/api/users/me`, { headers: { Authorization: `Bearer ${storedToken}` } })
+      .then(async response => {
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Could not load profile.");
+        const data = result.data;
+        setProfile({ name: data.name || "", email: data.email || "", avatar: data.avatar || "", bloodGroup: data.bloodGroup || "", district: data.district || "", upazila: data.upazila || "" });
+      })
+      .catch(err => setError(err instanceof Error ? err.message : "Could not load profile."))
+      .finally(() => setLoading(false));
+  }, [router]);
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault(); setSaving(true); setError(""); setMessage("");
+    try {
+      const response = await fetch(`${API}/api/users/me`, { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ name: profile.name, avatar: profile.avatar, bloodGroup: profile.bloodGroup, district: profile.district, upazila: profile.upazila }) });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Profile update failed.");
+      setMessage("Profile updated successfully.");
+      const user = JSON.parse(localStorage.getItem("bloodbridge_user") || sessionStorage.getItem("bloodbridge_user") || "{}");
+      const updated = { ...user, ...result.data };
+      if (localStorage.getItem("bloodbridge_token")) localStorage.setItem("bloodbridge_user", JSON.stringify(updated));
+      else sessionStorage.setItem("bloodbridge_user", JSON.stringify(updated));
+    } catch (err) { setError(err instanceof Error ? err.message : "Profile update failed."); }
+    finally { setSaving(false); }
+  };
+
+  const change = (key: keyof Profile, value: string) => setProfile(current => ({ ...current, [key]: value }));
+  return <main className="min-h-screen bg-[var(--background)] px-4 py-8 text-[var(--foreground)] sm:px-8"><div className="mx-auto max-w-3xl">
+    <Link href="/dashboard" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--primary)]"><ArrowLeft size={17}/>Back to dashboard</Link>
+    <div className="surface overflow-hidden"><div className="brand-gradient flex items-center gap-4 p-7 text-white"><div className="rounded-2xl bg-white/20 p-3"><UserRound size={28}/></div><div><h1 className="text-2xl font-black">My Profile</h1><p className="text-sm text-white/80">Manage your BloodBridge account information</p></div></div>
+    {loading ? <p className="p-8 text-[var(--muted)]">Loading profile…</p> : <form onSubmit={submit} className="grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
+      <label className="text-sm font-semibold">Full name<input required value={profile.name} onChange={e=>change("name",e.target.value)} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 outline-none focus:border-[var(--primary)]"/></label>
+      <label className="text-sm font-semibold">Email address<input readOnly value={profile.email} className="mt-2 w-full cursor-not-allowed rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 text-[var(--muted)]"/></label>
+      <label className="text-sm font-semibold sm:col-span-2">Avatar URL<input type="url" value={profile.avatar} onChange={e=>change("avatar",e.target.value)} placeholder="https://example.com/avatar.jpg" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 outline-none focus:border-[var(--primary)]"/></label>
+      <label className="text-sm font-semibold">Blood group<select required value={profile.bloodGroup} onChange={e=>change("bloodGroup",e.target.value)} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3">{groups.map(g=><option key={g}>{g}</option>)}</select></label>
+      <label className="text-sm font-semibold">District<input required value={profile.district} onChange={e=>change("district",e.target.value)} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 outline-none focus:border-[var(--primary)]"/></label>
+      <label className="text-sm font-semibold">Upazila<input required value={profile.upazila} onChange={e=>change("upazila",e.target.value)} className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 outline-none focus:border-[var(--primary)]"/></label>
+      {error && <p role="alert" className="sm:col-span-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {message && <p role="status" className="sm:col-span-2 rounded-xl bg-green-50 p-3 text-sm text-green-700">{message}</p>}
+      <div className="sm:col-span-2"><button disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3 font-bold text-white disabled:opacity-60"><Save size={18}/>{saving ? "Saving…" : "Save changes"}</button></div>
+    </form>}</div>
+  </div></main>;
+}
