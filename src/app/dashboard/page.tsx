@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { showToast } from "@/lib/toast";
 import { Activity, Droplets, HeartHandshake, LayoutDashboard, LogOut, PlusCircle, UserRound, Users, Wallet } from "lucide-react";
 
 type User = { id?: string; name?: string; email?: string; role?: string; avatar?: string };
@@ -64,6 +65,7 @@ export default function DashboardPage() {
     const result = await response.json();
     if (!response.ok || !result.success) { setError(result.message || "Unable to update request."); return; }
     setDonations(current => current.map(item => item._id === id ? { ...item, status } : item));
+    showToast(status === "done" ? "Donation request marked as completed." : "Donation request canceled.", "success");
   };
   const deleteRequest = async (id: string) => {
     if (!window.confirm("Delete this pending request?")) return;
@@ -72,6 +74,7 @@ export default function DashboardPage() {
     const result = await response.json();
     if (!response.ok || !result.success) { setError(result.message || "Unable to delete request."); return; }
     setDonations(current => current.filter(item => item._id !== id));
+    showToast("Donation request deleted successfully.", "success");
   };
 
   const logout = () => {
@@ -79,6 +82,7 @@ export default function DashboardPage() {
     window.localStorage.removeItem("bloodbridge_user");
     window.sessionStorage.removeItem("bloodbridge_token");
     window.sessionStorage.removeItem("bloodbridge_user");
+    showToast("You have been signed out successfully.", "success");
     router.replace("/login");
   };
 
