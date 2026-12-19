@@ -89,6 +89,7 @@ export default function DashboardPage() {
               <button onClick={logout} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white md:hidden">Sign out</button>
             </div>
           </header>
+          <nav className="mb-5 flex gap-2 overflow-x-auto pb-2 md:hidden">{nav.map(item => <Link key={item.href} href={item.href} className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold">{item.label}</Link>)}</nav>
           {loading ? <div className="surface p-8 text-[var(--muted)]">Loading your dashboard…</div> : error ? <div role="alert" className="rounded-2xl border border-red-300 bg-red-50 p-5 text-red-700">{error}</div> : <>
             <div className="mb-8 rounded-3xl bg-gradient-to-r from-red-700 to-rose-500 p-7 text-white shadow-lg sm:p-9">
               <p className="text-sm font-semibold text-white/80">{isStaff ? `${user?.role} control panel` : "Your donor space"}</p>
