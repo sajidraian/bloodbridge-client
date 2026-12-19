@@ -68,7 +68,7 @@ export default function DashboardPage() {
     { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard/profile", label: "My Profile", icon: UserRound },
     ...(!isStaff ? [{ href: "/dashboard/create-donation-request", label: "Create Request", icon: PlusCircle }, { href: "/dashboard/my-donation-requests", label: "My Requests", icon: Droplets }] : []),
-    ...(user?.role === "admin" ? [{ href: "/dashboard/all-users", label: "All Users", icon: Users }, { href: "/dashboard/all-blood-donation-request", label: "All Requests", icon: Activity }] : []),
+    ...(user?.role === "admin" ? [{ href: "/dashboard/all-users", label: "All Users", icon: Users }] : []),\n    ...(isStaff ? [{ href: "/dashboard/all-blood-donation-request", label: "Manage Requests", icon: Activity }] : []),
   ];
 
   return (
