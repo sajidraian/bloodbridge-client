@@ -5,7 +5,7 @@ import {AnimatePresence,motion} from "framer-motion";
 import {Droplet,Menu,X,ArrowUpRight,HeartHandshake,UserRound,LogOut,LayoutDashboard,Wallet} from "lucide-react";
 import ThemeToggle from "./theme-toggle";
 type SessionUser={name?:string;avatar?:string;role?:string};
-const navigation=[{name:"Home",href:"/"},{name:"Donation Requests",href:"/donation-requests"},{name:"Find Donors",href:"/search"},{name:"About Us",href:"/#about"}];
+const navigation=[{name:"Home",href:"/"},{name:"Donation Requests",href:"/donation-requests"},{name:"Find Donors",href:"/search"},{name:"About Us",href:"/about"}];
 export default function Navbar(){
  const router=useRouter();
  const [mobileOpen,setMobileOpen]=useState(false);const [user,setUser]=useState<SessionUser|null>(null);const [menu,setMenu]=useState(false);
