@@ -24,7 +24,7 @@ const bloodGroups = [
 "AB+", "AB-", "O+", "O-",
 ];
 
-export default function RegisterPage() {
+export default function RegisterPage() {\nconst router = useRouter();\nconst [isLoading, setIsLoading] = useState(false);
 const [showPassword, setShowPassword] = useState(false);
 
 const [formData, setFormData] = useState({
