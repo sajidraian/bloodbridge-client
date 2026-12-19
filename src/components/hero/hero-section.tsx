@@ -80,7 +80,7 @@ className="relative z-10"
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <Link
-            href="#register"
+            href="/register"
             className="group inline-flex items-center justify-center gap-3 rounded-full brand-gradient px-7 py-4 text-sm font-bold text-white shadow-xl shadow-red-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-red-500/30"
           >
             <HeartHandshake size={19} />
@@ -92,7 +92,7 @@ className="relative z-10"
           </Link>
 
           <Link
-            href="#find-donors"
+            href="/search"
             className="inline-flex items-center justify-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)] px-7 py-4 text-sm font-bold text-[var(--foreground)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)] hover:text-[var(--primary)]"
           >
             <Search size={18} />
