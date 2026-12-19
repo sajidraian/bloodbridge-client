@@ -7,7 +7,7 @@ import { Activity, Droplets, HeartHandshake, LayoutDashboard, LogOut, PlusCircle
 
 type User = { id?: string; name?: string; email?: string; role?: string; avatar?: string };
 type Donation = { _id: string; recipientName: string; recipientDistrict: string; recipientUpazila: string; bloodGroup: string; donationDate: string; donationTime: string; status: string; donorName?: string; donorEmail?: string };
-type Stats = { totalUsers: number; totalDonationRequests: number; pendingRequests: number; totalFunding: number; totalDonors: number };
+type Stats = { totalUsers: number; totalDonationRequests: number; pendingRequests: number; inProgressRequests: number; completedRequests: number; totalFunding: number; totalDonors: number };
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 function getSession() {
@@ -117,6 +117,22 @@ export default function DashboardPage() {
             </div>
             {isStaff ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {[{label:"Total users",value:stats?.totalUsers ?? 0,icon:Users},{label:"Donors",value:stats?.totalDonors ?? 0,icon:HeartHandshake},{label:"Donation requests",value:stats?.totalDonationRequests ?? 0,icon:Droplets},{label:"Total funding",value:`৳${(stats?.totalFunding ?? 0).toLocaleString()}`,icon:Wallet}].map(card => <div key={card.label} className="surface p-5"><card.icon className="mb-4 text-[var(--primary)]" size={24}/><p className="text-sm text-[var(--muted)]">{card.label}</p><p className="mt-1 text-2xl font-black">{card.value}</p></div>)}
+            </div>
+            <div className="surface mt-6 p-6">
+              <h3 className="text-lg font-extrabold">Donation request overview</h3>
+              <p className="mt-1 text-sm text-[var(--muted)]">Current request status distribution</p>
+              {[
+                { label: "Pending", value: stats?.pendingRequests ?? 0, className: "bg-amber-500" },
+                { label: "In progress", value: stats?.inProgressRequests ?? 0, className: "bg-blue-500" },
+                { label: "Completed", value: stats?.completedRequests ?? 0, className: "bg-green-600" },
+              ].map((item) => {
+                const total = stats?.totalDonationRequests ?? 0;
+                const width = total ? Math.min(100, (item.value / total) * 100) : 0;
+                return <div key={item.label} className="mt-5">
+                  <div className="mb-2 flex justify-between text-sm"><span className="font-semibold">{item.label}</span><span className="text-[var(--muted)]">{item.value}</span></div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-[var(--surface-secondary)]"><div className={`h-full rounded-full ${item.className}`} style={{ width: `${width}%` }} /></div>
+                </div>;
+              })}
             </div> : <div className="surface overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] p-5"><div><h3 className="text-lg font-extrabold">Recent donation requests</h3><p className="text-sm text-[var(--muted)]">Your latest requests</p></div><Link href="/dashboard/my-donation-requests" className="text-sm font-bold text-[var(--primary)]">View all</Link></div>
               {donations.length ? <div className="overflow-x-auto"><table className="w-full min-w-[650px] text-left text-sm"><thead className="bg-[var(--surface-secondary)] text-[var(--muted)]"><tr><th className="p-4">Recipient</th><th className="p-4">Location</th><th className="p-4">Blood group</th><th className="p-4">Date</th><th className="p-4">Status</th><th className="p-4">Donor / Actions</th></tr></thead><tbody>{donations.map(item=><tr key={item._id} className="border-t border-[var(--border)]"><td className="p-4 font-semibold">{item.recipientName}</td><td className="p-4">{item.recipientUpazila}, {item.recipientDistrict}</td><td className="p-4 font-bold text-[var(--primary)]">{item.bloodGroup}</td><td className="p-4">{new Date(item.donationDate).toLocaleDateString()}</td><td className="p-4 capitalize">{item.status}</td><td className="p-4">{item.status === "inprogress" ? <div><p className="font-semibold">{item.donorName || "Donor accepted"}</p><p className="mt-2 flex gap-2"><button onClick={() => void updateRequestStatus(item._id, "done")} className="rounded-lg bg-green-600 px-2 py-1 text-xs font-bold text-white">Done</button><button onClick={() => void updateRequestStatus(item._id, "canceled")} className="rounded-lg bg-red-600 px-2 py-1 text-xs font-bold text-white">Cancel</button></p></div> : item.status === "pending" ? <div className="flex gap-2"><Link href={`/dashboard/my-donation-requests/${item._id}/edit`} className="text-xs font-bold text-[var(--primary)]">Edit</Link><button onClick={() => void deleteRequest(item._id)} className="text-xs font-bold text-red-600">Delete</button></div> : "—"}</td></tr>)}</tbody></table></div> : <div className="p-10 text-center"><Droplets className="mx-auto mb-3 text-[var(--muted)]" size={32}/><p className="font-bold">No donation requests yet</p><p className="mt-1 text-sm text-[var(--muted)]">Create a request when someone needs blood support.</p><Link href="/dashboard/create-donation-request" className="mt-4 inline-flex rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-bold text-white">Create your first request</Link></div>}
