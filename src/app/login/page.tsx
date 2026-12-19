@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { showToast } from "@/lib/toast";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -62,9 +63,12 @@ export default function LoginPage() {
       storage.setItem("bloodbridge_token", result.token);
       storage.setItem("bloodbridge_user", JSON.stringify(result.data));
       window.dispatchEvent(new Event("bloodbridge-auth-change"));
+      showToast("Welcome back! You are now signed in.", "success");
       router.push("/dashboard");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      setError(message);
+      showToast(message, "error");
     } finally {
       setIsLoading(false);
     }
