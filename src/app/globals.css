@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+color-scheme: light;
+
+--background: #f8fafc;
+--foreground: #172033;
+
+--surface: #ffffff;
+--surface-secondary: #f1f5f9;
+
+--primary: #dc2626;
+--primary-hover: #b91c1c;
+--primary-soft: #fef2f2;
+
+--secondary: #172554;
+
+--muted: #64748b;
+--border: #e2e8f0;
+
+--success: #16a34a;
+--warning: #d97706;
+
+--shadow-color: 220 30% 20%;
+}
+
+.dark {
+color-scheme: dark;
+
+--background: #080f1e;
+--foreground: #f1f5f9;
+
+--surface: #111c30;
+--surface-secondary: #17243a;
+
+--primary: #f04452;
+--primary-hover: #fb6470;
+--primary-soft: #351923;
+
+--secondary: #cbd5e1;
+
+--muted: #94a3b8;
+--border: #26364e;
+
+--success: #4ade80;
+--warning: #fbbf24;
+
+--shadow-color: 220 50% 2%;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+--color-background: var(--background);
+--color-foreground: var(--foreground);
+
+--color-primary: var(--primary);
+--color-secondary: var(--secondary);
+
+--font-sans: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+{
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+margin: 0;
+min-height: 100vh;
+
+background: var(--background);
+color: var(--foreground);
+
+font-family: Arial, Helvetica, sans-serif;
+
+transition:
+background-color 250ms ease,
+color 250ms ease;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+font: inherit;
+}
+
+button,
+a {
+-webkit-tap-highlight-color: transparent;
+}
+
+button {
+cursor: pointer;
+}
+
+a {
+color: inherit;
+text-decoration: none;
+}
+
+::selection {
+background: var(--primary);
+color: white;
+}
+
+/* Reusable layout */
+
+.container-shell {
+width: min(100% - 2rem, 1280px);
+margin-inline: auto;
+}
+
+/* Premium surface */
+
+.surface {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 1rem;
+box-shadow: 0 8px 30px
+hsl(var(--shadow-color) / 0.04);
+}
+
+/* Brand gradient */
+
+.brand-gradient {
+background: linear-gradient(
+135deg,
+#dc2626 0%,
+#ef4444 50%,
+#f87171 100%
+);
+}
+
+.brand-text-gradient {
+background: linear-gradient(
+135deg,
+#dc2626,
+#f87171
+);
+background-clip: text;
+-webkit-background-clip: text;
+color: transparent;
+}
+
+/* Subtle animated background */
+
+.ambient-glow {
+background:
+radial-gradient(
+circle at 15% 20%,
+rgb(220 38 38 / 0.10),
+transparent 35%
+),
+radial-gradient(
+circle at 85% 70%,
+rgb(59 130 246 / 0.08),
+transparent 35%
+);
+}
+
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+width: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+background: var(--muted);
+border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: var(--primary);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+scroll-behavior: auto !important;
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
 }
