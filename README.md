@@ -172,12 +172,14 @@ The theme preference is local to the current browser; it is not an account setti
 
 ### BloodBridge AI chat
 
-- A compact floating chat launcher is available across the application without taking up homepage content space.
-- Responsive chat panel: anchored conversation window on desktop and a near-full-screen chat experience on small phones.
-- Suggested starter questions, typing feedback, status indicator, accessible close button and Escape-key support.
+- A small circular floating launcher stays at the bottom-right across the application; it does not add a large section to the homepage or push page content down.
+- The launcher uses an availability indicator and a short hover/focus label, and remains accessible by keyboard and screen readers.
+- Desktop opens a compact, anchored chat panel; small phones use a near-full-screen panel with mobile safe-area spacing.
+- Opening the chat focuses the message field; closing it or pressing Escape returns focus to the launcher.
+- Suggested starter questions, typing feedback, service status, and clear unavailable/fallback states are included.
 - Questions and answers can be written in Bangla or English.
-- Recent conversation context is sent with follow-up questions (limited to the latest eight messages).
-- Optional Gemini-powered answers with a built-in BloodBridge guidance fallback when Gemini is not configured or available.
+- Recent conversation context is sent for follow-up questions (up to eight messages, further size-limited by the backend).
+- Optional Gemini-powered answers fall back to built-in BloodBridge guidance when Gemini is not configured or available.
 - The assistant explains supported website flows and general blood-donation information; it cannot perform account actions, contact donors, diagnose, determine personal donation eligibility, prescribe treatment or decide transfusion compatibility.
 
 ### Interface and accessibility
