@@ -11,12 +11,13 @@ type Props = {
   upazilaName?: string;
   className?: string;
   required?: boolean;
+  disabled?: boolean;
 };
 
 export default function LocationSelect({
   district, upazila, onDistrictChange, onUpazilaChange,
   districtName = "District", upazilaName = "Upazila",
-  className = "", required = true,
+  className = "", required = true, disabled = false,
 }: Props) {
   const options = getUpazilas(district);
   const selectClass = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 text-sm outline-none transition focus:border-[var(--primary)]";
@@ -27,14 +28,14 @@ export default function LocationSelect({
         <select required={required} value={district} onChange={(e) => {
           onDistrictChange(e.target.value);
           onUpazilaChange("");
-        }} className={`mt-2 ${selectClass}`}>
+        }} disabled={disabled} className={`mt-2 disabled:cursor-not-allowed disabled:opacity-60 ${selectClass}`}>
           <option value="">Select district</option>
           {districts.map((item) => <option key={item.id} value={item.name}>{item.name} ({item.bnName})</option>)}
         </select>
       </label>
       <label className="block text-sm font-semibold">
         {upazilaName}{required ? " *" : ""}
-        <select required={required} disabled={!district} value={upazila} onChange={(e) => onUpazilaChange(e.target.value)} className={`mt-2 disabled:cursor-not-allowed disabled:opacity-60 ${selectClass}`}>
+        <select required={required} disabled={disabled || !district} value={upazila} onChange={(e) => onUpazilaChange(e.target.value)} className={`mt-2 disabled:cursor-not-allowed disabled:opacity-60 ${selectClass}`}>
           <option value="">{district ? "Select upazila" : "Select district first"}</option>
           {options.map((item) => <option key={item.id} value={item.name}>{item.name} ({item.bnName})</option>)}
         </select>
