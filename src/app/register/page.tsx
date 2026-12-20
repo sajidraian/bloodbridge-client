@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { showToast } from "@/lib/toast";
 import LocationSelect from "@/components/LocationSelect";
+import AvatarUploader from "@/components/avatar-uploader";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -16,7 +17,6 @@ ArrowRight,
 Heart,
 ShieldCheck,
 User,
-Image as ImageIcon,
 } from "lucide-react";
 
 const bloodGroups = [
@@ -28,6 +28,7 @@ export default function RegisterPage() {
 const router = useRouter();
 const [isLoading, setIsLoading] = useState(false);
 const [showPassword, setShowPassword] = useState(false);
+const [avatarUploading, setAvatarUploading] = useState(false);
 
 const [formData, setFormData] = useState({
 name: "",
@@ -75,8 +76,12 @@ if (formData.password.length < 6) {
   setError("Password must contain at least 6 characters.");
   return;
 }
-if (formData.avatar.trim() && !/^https?:\/\/.+/i.test(formData.avatar)) {
-  setError("Please enter a valid avatar URL.");
+if (!formData.avatar.trim()) {
+  setError("Please upload a profile avatar using ImageBB.");
+  return;
+}
+if (avatarUploading) {
+  setError("Please wait for the avatar upload to finish.");
   return;
 }
 setIsLoading(true);
@@ -285,27 +290,16 @@ return (
             </div>
           </div>
 
-          {/* Avatar */}
+          {/* ImageBB Avatar Upload */}
           <div>
-            <label htmlFor="avatar" className="mb-2 block text-sm font-semibold">
-              Avatar URL (Optional)
+            <label className="mb-2 block text-sm font-semibold">
+              Profile Avatar *
             </label>
-
-            <div className="relative">
-              <ImageIcon
-                size={19}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]"
-              />
-              <input
-                id="avatar"
-                name="avatar"
-                type="url"
-                placeholder="https://example.com/avatar.jpg"
-                value={formData.avatar}
-                onChange={handleChange}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] py-3.5 pl-12 pr-4 text-sm outline-none transition focus:border-[var(--primary)]"
-              />
-            </div>
+            <AvatarUploader
+              value={formData.avatar}
+              onChange={(url) => setFormData((previous) => ({ ...previous, avatar: url }))}
+              onUploadingChange={setAvatarUploading}
+            />
           </div>
 
           {/* District and Upazila */}
@@ -362,10 +356,10 @@ return (
           {/* Submit */}
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={isLoading || avatarUploading}
             className="brand-gradient flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold text-white transition hover:opacity-90"
           >
-            {isLoading ? "Creating Account..." : "Create Account"}
+            {isLoading ? "Creating Account..." : avatarUploading ? "Uploading Avatar..." : "Create Account"}
             {!isLoading && <ArrowRight size={19} />}
           </button>
 
