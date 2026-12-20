@@ -99,7 +99,16 @@ export default function ChatbotWidget() {
       const response = await fetch(API + "/api/chatbot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: currentQuestion }),
+        body: JSON.stringify({
+          question: currentQuestion,
+          history: messages
+            .slice(1)
+            .slice(-8)
+            .map((message) => ({
+              role: message.from,
+              text: message.text,
+            })),
+        }),
       });
 
       const result = await response.json();
