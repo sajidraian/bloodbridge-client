@@ -85,9 +85,13 @@ export default function DonationTrendsChart({ data, loading, error }: Props) {
         <div
           role="img"
           aria-label={`${activePeriod.label} donation request chart, ${total} requests in total`}
-          className="mt-5"
+          className="mt-5 overflow-x-auto pb-2"
         >
-          <div className="flex h-64 items-end gap-2 border-b border-[var(--border)] px-1 sm:gap-3">
+          <div
+            className={`flex h-64 items-end gap-2 border-b border-[var(--border)] px-1 sm:gap-3 ${
+              period === "daily" ? "min-w-0" : period === "weekly" ? "min-w-[480px] sm:min-w-0" : "min-w-[600px] sm:min-w-0"
+            }`}
+          >
             {points.map((point) => {
               const height = point.count === 0 ? 2 : Math.max(8, (point.count / maximum) * 100);
               return (
