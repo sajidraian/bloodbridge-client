@@ -138,7 +138,7 @@ p {
 /* Shared page width */
 
 .container-shell {
-  width: min(100% - 2rem, 1240px);
+  width: min(calc(100% - clamp(1.25rem, 4vw, 4rem)), 1760px);
   margin-inline: auto;
 }
 
@@ -302,7 +302,7 @@ a:active {
 
 @media (max-width: 640px) {
   .container-shell {
-    width: min(100% - 1.25rem, 1240px);
+    width: calc(100% - 1.25rem);
   }
 
   .surface {
