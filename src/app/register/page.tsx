@@ -34,6 +34,7 @@ const [formData, setFormData] = useState({
 name: "",
 email: "",
 password: "",
+confirmPassword: "",
 avatar: "",
 district: "",
 upazila: "",
@@ -65,6 +66,10 @@ if (!formData.name.trim() || !formData.email.trim() || !formData.password || !fo
 }
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
   setError("Please enter a valid email address.");
+  return;
+}
+if (formData.password !== formData.confirmPassword) {
+  setError("Passwords do not match.");
   return;
 }
 if (formData.password.length < 6) {
@@ -270,6 +275,15 @@ return (
             <p className="mt-2 text-xs text-[var(--muted)]">
               Minimum 6 characters.
             </p>
+          </div>
+
+          {/* Confirm Password */}
+          <div>
+            <label htmlFor="confirmPassword" className="mb-2 block text-sm font-semibold">Confirm Password *</label>
+            <div className="relative">
+              <LockKeyhole size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
+              <input id="confirmPassword" name="confirmPassword" type={showPassword ? "text" : "password"} autoComplete="new-password" placeholder="Re-enter your password" value={formData.confirmPassword} onChange={handleChange} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] py-3.5 pl-12 pr-4 text-sm outline-none transition focus:border-[var(--primary)]" required />
+            </div>
           </div>
 
           {/* Avatar */}
