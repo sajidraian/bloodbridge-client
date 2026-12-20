@@ -64,22 +64,25 @@ export default function DashboardPage() {
 
           if (currentUser?.role === "admin") {
             setTrendsLoading(true);
-            try {
-              const trendsResponse = await fetch(`${API}/api/stats/donation-trends`, { headers });
-              const trendsResult = await trendsResponse.json();
-              if (!trendsResponse.ok || !trendsResult.success || !trendsResult.data) {
-                throw new Error(trendsResult.message || "Unable to load donation request trends.");
+            setTrendsError("");
+            void (async () => {
+              try {
+                const trendsResponse = await fetch(`${API}/api/stats/donation-trends`, { headers });
+                const trendsResult = await trendsResponse.json();
+                if (!trendsResponse.ok || !trendsResult.success || !trendsResult.data) {
+                  throw new Error(trendsResult.message || "Unable to load donation request trends.");
+                }
+                setDonationTrends(trendsResult.data as DonationTrends);
+              } catch (trendError) {
+                setTrendsError(
+                  trendError instanceof Error
+                    ? trendError.message
+                    : "Unable to load donation request trends."
+                );
+              } finally {
+                setTrendsLoading(false);
               }
-              setDonationTrends(trendsResult.data as DonationTrends);
-            } catch (trendError) {
-              setTrendsError(
-                trendError instanceof Error
-                  ? trendError.message
-                  : "Unable to load donation request trends."
-              );
-            } finally {
-              setTrendsLoading(false);
-            }
+            })();
           }
         } else {
           const requestResponse = await fetch(`${API}/api/donations/my`, { headers });
