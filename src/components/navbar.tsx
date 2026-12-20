@@ -91,7 +91,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1.5 2xl:flex">
+        <div className="hidden items-center gap-1.5 xl:flex">
           {visibleNavigation.map((item, index) => (
             <motion.div
               key={item.name}
@@ -109,7 +109,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 2xl:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <ThemeToggle />
           {user ? (
             <div className="relative">
@@ -189,7 +189,7 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 2xl:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -208,7 +208,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] 2xl:hidden"
+            className="overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] xl:hidden"
           >
             <div className="container-shell flex flex-col gap-1 py-4">
               {visibleNavigation.map((item) => (
