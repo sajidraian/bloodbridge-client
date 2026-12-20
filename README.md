@@ -1,68 +1,161 @@
-# BloodBridge Client
+<!--
+  BloodBridge — Client
+  A recruiter-friendly overview of the frontend application.
+-->
 
-A responsive blood-donation community platform built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion.
+<div align="center">
 
-## Features
+# 🩸 BloodBridge
+### Give blood. Share hope. Save lives.
 
-- Donor registration and JWT-based authentication
-- Role-aware dashboards for donors, volunteers, and administrators
-- Donor profile management
-- Create, edit, delete, filter, and track donation requests
-- Public pending-request directory and authenticated request details
-- Donor search by blood group and location
-- Admin user and role management
-- Volunteer donation-status management
-- Stripe test-mode funding checkout and contribution history
-- Blood-donation information assistant powered by Google Gemini when configured, with a built-in knowledge-base fallback
-- Contact form connected to the backend
-- Responsive layouts and light/dark theme support
+A modern, responsive blood-donation platform connecting donors with people who need help — with role-based dashboards, donation tracking, and secure test-mode funding.
 
-## Tech stack
+<br />
 
-- Next.js and React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Lucide React
+[🌐 Live Application](https://bloodbridge-client-ebon.vercel.app/) · [⚙️ Backend API](https://bloodbridge-server-sfgo.onrender.com) · [🖥️ Frontend Repository](https://github.com/sajidraian/bloodbridge-client) · [🔧 Backend Repository](https://github.com/sajidraian/bloodbridge-server)
 
-## Run locally
+<br />
 
-1. Install dependencies:
+![Next.js](https://img.shields.io/badge/Next.js-Framework-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-UI-61DAFB?logo=react&logoColor=20232A)
+![TypeScript](https://img.shields.io/badge/TypeScript-Typed-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styling-06B6D4?logo=tailwindcss&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-Animation-0055FF?logo=framer&logoColor=white)
 
-   `npm ci`
+</div>
 
-2. Create `.env.local` in the project root:
+---
 
-   ```env
-   NEXT_PUBLIC_API_URL=http://localhost:5000
-   ```
+## ✨ Overview
 
-3. Start the development server:
+BloodBridge is a full-stack blood-donation community platform designed to make donor discovery and donation coordination easier. People can explore pending requests, connect through donation workflows, and follow request progress. Dedicated dashboards provide different capabilities for donors, volunteers, and administrators.
 
-   `npm run dev`
+The frontend is built with **Next.js, React, and TypeScript**, with responsive layouts and motion-enhanced interactions.
 
-4. Open [http://localhost:3000](http://localhost:3000).
+## 🚀 Live Demo
 
-The backend must be running and reachable from the browser.
+| Service | Link |
+| --- | --- |
+| 🌐 Web application | [bloodbridge-client-ebon.vercel.app](https://bloodbridge-client-ebon.vercel.app/) |
+| ⚙️ Backend API | [bloodbridge-server-sfgo.onrender.com](https://bloodbridge-server-sfgo.onrender.com) |
+| 💻 Frontend source | [GitHub repository](https://github.com/sajidraian/bloodbridge-client) |
+| 🔩 Backend source | [GitHub repository](https://github.com/sajidraian/bloodbridge-server) |
 
-## Quality checks
+> **Demo note:** Funding is configured for Stripe test mode. It is a sandbox integration, not live payment processing.
+
+## 💡 What you can do
+
+| Feature | What it offers |
+| --- | --- |
+| 🩸 Donation requests | Create, browse, filter, and track blood-donation requests |
+| 🔐 Authentication | Account access with JWT-based authentication |
+| 👥 Role-aware dashboards | Separate workflows for donors, volunteers, and admins |
+| 🔎 Donor discovery | Search donors by blood group and location |
+| 📋 Request management | View request details and follow donation status |
+| 🛡️ Admin tools | Manage users, roles, and eligible donation requests |
+| 🤝 Volunteer workflow | Review requests and update donation progress |
+| 💳 Funding | Stripe Checkout integration in test mode |
+| 🤖 Donation assistant | Gemini-powered guidance with a built-in fallback |
+| 📱 Responsive UI | Layouts designed for desktop, tablet, and mobile |
+| 🌗 Theme support | Light and dark appearance |
+| ✨ Motion & icons | Framer Motion interactions and Lucide icons |
+
+## 🔄 Donation journey
+
+```mermaid
+flowchart LR
+    A[Explore requests] --> B[Sign in or register]
+    B --> C[Create a request or find a donor]
+    C --> D[Donor accepts request]
+    D --> E[In Progress]
+    E --> F[Completed or Canceled]
+```
+
+**Request lifecycle:** `pending` → `inprogress` → `done` / `canceled`
+
+## 🧰 Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js |
+| UI library | React |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Animation | Framer Motion |
+| Icons | Lucide React |
+| API communication | Fetch / backend REST API |
+| Deployment | Vercel |
+
+## 🏁 Run locally
+
+### Prerequisites
+
+- Node.js 22+ recommended
+- npm
+- A running BloodBridge backend
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sajidraian/bloodbridge-client.git
+cd bloodbridge-client
+```
+
+### 2. Install dependencies
+
+```bash
+npm ci
+```
+
+### 3. Configure environment
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+For the deployed application, set this variable to the deployed backend URL in the Vercel project settings.
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## 🧪 Quality checks
+
+Run the available checks before submitting changes:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-GitHub Actions runs the client CI checks on pushes to `main`.
+GitHub Actions is configured to run client checks for repository updates. See the [Actions tab](https://github.com/sajidraian/bloodbridge-client/actions) for the latest run status.
 
-## Deployment
+## 🔐 Environment & security notes
 
-- Frontend: https://bloodbridge-client-ebon.vercel.app/
-- Backend API: https://bloodbridge-server-sfgo.onrender.com
+- Keep private API keys and payment secrets on the backend.
+- Only the public API origin belongs in `NEXT_PUBLIC_API_URL`.
+- Never commit `.env.local` or credentials.
+- Funding uses Stripe **test mode**; do not use live payment credentials for assignment testing.
 
-Set `NEXT_PUBLIC_API_URL` in the Vercel project environment variables to the deployed backend URL. Redeploy the frontend after changing environment variables.
+## 🗂️ Project links
 
-## Payment and AI configuration
+- [Frontend source code](https://github.com/sajidraian/bloodbridge-client)
+- [Backend source code](https://github.com/sajidraian/bloodbridge-server)
+- [Live application](https://bloodbridge-client-ebon.vercel.app/)
+- [Backend health endpoint](https://bloodbridge-server-sfgo.onrender.com/api/health)
 
-Funding uses Stripe Checkout in TEST MODE. Configure the backend Stripe test credentials and webhook; do not expose secret keys in frontend variables or enable live payments for assignment testing.
+---
 
-The assistant uses Google Gemini when `GEMINI_API_KEY` is configured on the backend. If Gemini is unavailable or not configured, the backend returns built-in blood-donation educational guidance.
+<div align="center">
+
+### ❤️ Built to make blood donation coordination more accessible.
+
+**BloodBridge** · Connecting donors. Supporting communities. Sharing hope.
+
+</div>
