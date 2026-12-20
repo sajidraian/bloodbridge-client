@@ -35,7 +35,7 @@ export default function Footer() {
       <div className="container-shell py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
-          <div className="lg:col-span-2">
+          <div className="sm:col-span-2 lg:col-span-2">
             <Link href="/" className="mb-5 inline-flex items-center gap-2">
               <div className="brand-gradient flex h-11 w-11 items-center justify-center rounded-xl text-white">
                 <Droplets size={25} />
@@ -115,7 +115,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-7 text-center sm:flex-row sm:text-left">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-7 text-center md:flex-row md:text-left">
           <p className="text-sm text-[var(--muted)]">
             © {new Date().getFullYear()} BloodBridge. All rights reserved.
           </p>
