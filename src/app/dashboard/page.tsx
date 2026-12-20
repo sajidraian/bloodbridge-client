@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { showToast } from "@/lib/toast";
 import { confirmAction } from "@/lib/confirm";
 import ProfileAvatar from "@/components/profile-avatar";
+import DonationTrendsChart, { type DonationTrends } from "@/components/dashboard/donation-trends-chart";
 import { Activity, Droplets, HeartHandshake, LayoutDashboard, LogOut, PlusCircle, UserRound, Users, Wallet } from "lucide-react";
 
 type User = { id?: string; name?: string; email?: string; role?: string; avatar?: string };
@@ -35,6 +36,9 @@ export default function DashboardPage() {
   const [user, setUser] = useState<User | null>(null);
   const [donations, setDonations] = useState<Donation[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [donationTrends, setDonationTrends] = useState<DonationTrends | null>(null);
+  const [trendsLoading, setTrendsLoading] = useState(false);
+  const [trendsError, setTrendsError] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -57,6 +61,26 @@ export default function DashboardPage() {
             throw new Error(statsResult.message || "Unable to load dashboard statistics.");
           }
           setStats(statsResult.data);
+
+          if (currentUser?.role === "admin") {
+            setTrendsLoading(true);
+            try {
+              const trendsResponse = await fetch(`${API}/api/stats/donation-trends`, { headers });
+              const trendsResult = await trendsResponse.json();
+              if (!trendsResponse.ok || !trendsResult.success || !trendsResult.data) {
+                throw new Error(trendsResult.message || "Unable to load donation request trends.");
+              }
+              setDonationTrends(trendsResult.data as DonationTrends);
+            } catch (trendError) {
+              setTrendsError(
+                trendError instanceof Error
+                  ? trendError.message
+                  : "Unable to load donation request trends."
+              );
+            } finally {
+              setTrendsLoading(false);
+            }
+          }
         } else {
           const requestResponse = await fetch(`${API}/api/donations/my`, { headers });
           if (requestResponse.ok) {
@@ -145,6 +169,13 @@ export default function DashboardPage() {
             {isStaff ? <> <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {[{label:"Total users",value:stats?.totalUsers ?? 0,icon:Users},{label:"Donors",value:stats?.totalDonors ?? 0,icon:HeartHandshake},{label:"Donation requests",value:stats?.totalDonationRequests ?? 0,icon:Droplets},{label:"Total funding",value:`৳${(stats?.totalFunding ?? 0).toLocaleString()}`,icon:Wallet}].map(card => <div key={card.label} className="surface p-5"><card.icon className="mb-4 text-[var(--primary)]" size={24}/><p className="text-sm text-[var(--muted)]">{card.label}</p><p className="mt-1 text-2xl font-black">{card.value}</p></div>)}
             </div>
+            {user?.role === "admin" && (
+              <DonationTrendsChart
+                data={donationTrends}
+                loading={trendsLoading}
+                error={trendsError}
+              />
+            )}
             <div className="surface mt-6 p-6">
               <h3 className="text-lg font-extrabold">Donation request overview</h3>
               <p className="mt-1 text-sm text-[var(--muted)]">Current request status distribution</p>
