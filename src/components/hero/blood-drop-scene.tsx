@@ -52,42 +52,6 @@ function BloodDrop({ reducedMotion }: { reducedMotion: boolean }) {
   );
 }
 
-function OrbitRings({ reducedMotion }: { reducedMotion: boolean }) {
-  const orbitRef = useRef<THREE.Group>(null);
-
-  useFrame((_, delta) => {
-    if (!orbitRef.current || reducedMotion) return;
-    orbitRef.current.rotation.y += delta * 0.055;
-    orbitRef.current.rotation.z += delta * 0.025;
-  });
-
-  return (
-    <group ref={orbitRef} rotation={[0.82, 0.15, -0.35]}>
-      <mesh>
-        <torusGeometry args={[1.55, 0.008, 10, 160]} />
-        <meshBasicMaterial color="#d65a68" transparent opacity={0.34} />
-      </mesh>
-      <mesh rotation={[0.6, 0.25, 0.1]}>
-        <torusGeometry args={[1.38, 0.006, 10, 160]} />
-        <meshBasicMaterial color="#e9a1a8" transparent opacity={0.32} />
-      </mesh>
-      <mesh rotation={[1.1, 0.3, 0.5]}>
-        <torusGeometry args={[1.72, 0.004, 8, 160]} />
-        <meshBasicMaterial color="#d65a68" transparent opacity={0.17} />
-      </mesh>
-
-      <mesh position={[1.55, 0, 0]}>
-        <sphereGeometry args={[0.045, 20, 20]} />
-        <meshBasicMaterial color="#e17883" />
-      </mesh>
-      <mesh position={[-1.38, 0, 0]}>
-        <sphereGeometry args={[0.032, 16, 16]} />
-        <meshBasicMaterial color="#f0b4ba" />
-      </mesh>
-    </group>
-  );
-}
-
 function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <>
@@ -95,8 +59,6 @@ function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
       <directionalLight position={[4, 5, 5]} intensity={2.15} />
       <pointLight position={[-3.5, 2.5, 3]} intensity={7} color="#ff8b9a" />
       <pointLight position={[3, -2, -2]} intensity={4} color="#ffffff" />
-
-      <OrbitRings reducedMotion={reducedMotion} />
 
       <Float
         speed={reducedMotion ? 0 : 1.15}
@@ -144,7 +106,7 @@ export default function BloodDropScene() {
   return (
     <div
       className="h-[340px] w-full sm:h-[440px] lg:h-[540px]"
-      aria-label="An animated three-dimensional blood drop floating among soft orbital rings and particles"
+      aria-label="An animated three-dimensional blood drop floating among soft light particles"
       role="img"
     >
       <Canvas
