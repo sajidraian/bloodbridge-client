@@ -279,6 +279,7 @@ src/
 | --- | --- | --- |
 | Framework | Next.js 16.5.3 | App Router, routes, and production build |
 | UI library | React 19.3.1 | Components and interactive interface |
+| DOM renderer | React DOM 19.3.1 | Browser rendering for React |
 | Language | TypeScript 5.x | Typed application code |
 | Styling | Tailwind CSS 4.x | Responsive styling and design system |
 | Animation | Framer Motion 15.x | Page and section motion |
@@ -292,6 +293,13 @@ src/
 | Hosting | Vercel | Frontend deployment |
 | CI | GitHub Actions | ESLint and production build |
 
+### Development and build tooling
+
+- TypeScript 5.x and React/Node/Three.js type definitions.
+- ESLint 10 with eslint-config-next 16 for linting.
+- Tailwind CSS 4.3.3 and @tailwindcss/turbopack 4.3.3 for styling and the Next.js development/build pipeline.
+- npm and the committed package-lock.json for reproducible dependency installation.
+
 Versions reflect package.json dependency declarations; patch versions can vary within declared semver ranges.
 
 ## 🔐 Environment configuration
@@ -302,7 +310,7 @@ Create **.env.local** in the frontend project root:
 NEXT_PUBLIC_API_URL=http://localhost:5000
 ~~~
 
-The repository's **.env.example** also includes optional public contact placeholders:
+The repository's **.env.example** also includes public contact-information placeholders. The current contact form posts to the backend contact endpoint; those placeholder values are not currently read by the contact component:
 
 ~~~env
 NEXT_PUBLIC_CONTACT_EMAIL=
