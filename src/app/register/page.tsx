@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { showToast } from "@/lib/toast";
+import LocationSelect from "@/components/LocationSelect";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -15,9 +16,7 @@ ArrowRight,
 Heart,
 ShieldCheck,
 User,
-MapPin,
 Image as ImageIcon,
-MapPinned,
 } from "lucide-react";
 
 const bloodGroups = [
@@ -86,7 +85,7 @@ try {
   const response = await fetch(apiUrl + "/api/auth/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...formData, email: formData.email.trim().toLowerCase(), role: "donor" }),
+    body: JSON.stringify(({ confirmPassword, ...payload }) => ({ ...payload, email: payload.email.trim().toLowerCase(), role: "donor" }))(formData),
   });
   const result = await response.json();
   if (!response.ok || !result.success) throw new Error(result.message || "Registration failed. Please try again.");
@@ -310,53 +309,12 @@ return (
           </div>
 
           {/* District and Upazila */}
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="district" className="mb-2 block text-sm font-semibold">
-                District *
-              </label>
-
-              <div className="relative">
-                <MapPin
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]"
-                />
-                <input
-                  id="district"
-                  name="district"
-                  type="text"
-                  placeholder="Your district"
-                  value={formData.district}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] py-3.5 pl-12 pr-3 text-sm outline-none transition focus:border-[var(--primary)]"
-                  required
-                />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="upazila" className="mb-2 block text-sm font-semibold">
-                Upazila *
-              </label>
-
-              <div className="relative">
-                <MapPinned
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]"
-                />
-                <input
-                  id="upazila"
-                  name="upazila"
-                  type="text"
-                  placeholder="Your upazila"
-                  value={formData.upazila}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] py-3.5 pl-12 pr-3 text-sm outline-none transition focus:border-[var(--primary)]"
-                  required
-                />
-              </div>
-            </div>
-          </div>
+          <LocationSelect
+            district={formData.district}
+            upazila={formData.upazila}
+            onDistrictChange={(value) => setFormData((old) => ({ ...old, district: value, upazila: "" }))}
+            onUpazilaChange={(value) => setFormData((old) => ({ ...old, upazila: value }))}
+          />
 
           {/* Blood Group */}
           <div>
