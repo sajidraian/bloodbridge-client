@@ -14,7 +14,7 @@ import {
 const BloodDropScene = dynamic(() => import("./blood-drop-scene"), {
   ssr: false,
   loading: () => (
-    <div className="mx-auto aspect-square w-full max-w-[620px] animate-pulse rounded-full bg-[radial-gradient(ellipse_at_center,rgba(193,43,58,0.13)_0%,rgba(193,43,58,0.045)_42%,transparent_72%)]" />
+    <div className="mx-auto aspect-square w-full max-w-[590px] animate-pulse rounded-full bg-[radial-gradient(ellipse_at_center,rgba(193,43,58,0.13)_0%,rgba(193,43,58,0.045)_42%,transparent_72%)]" />
   ),
 });
 
