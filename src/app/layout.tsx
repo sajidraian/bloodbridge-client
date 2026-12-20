@@ -6,6 +6,7 @@ import ThemeProvider from "@/components/theme-provider";
 import Navbar from "@/components/navbar";
 import ToastProvider from "@/components/toast-provider";
 import ConfirmProvider from "@/components/confirm-provider";
+import ChatbotWidget from "@/components/chatbot/chatbot-widget";
 
 export const metadata: Metadata = {
   title: {
@@ -51,6 +52,7 @@ export default function RootLayout({
           <ToastProvider />
           <ConfirmProvider />
           {children}
+          <ChatbotWidget />
         </ThemeProvider>
       </body>
     </html>
