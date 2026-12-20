@@ -14,7 +14,7 @@ import {
 const BloodDropScene = dynamic(() => import("./blood-drop-scene"), {
   ssr: false,
   loading: () => (
-    <div className="mx-auto aspect-square w-full max-w-[540px] animate-pulse rounded-full bg-[radial-gradient(ellipse_at_center,rgba(193,43,58,0.13)_0%,rgba(193,43,58,0.045)_42%,transparent_72%)]" />
+    <div className="mx-auto aspect-square w-full max-w-[620px] animate-pulse rounded-full bg-[radial-gradient(ellipse_at_center,rgba(193,43,58,0.13)_0%,rgba(193,43,58,0.045)_42%,transparent_72%)]" />
   ),
 });
 
@@ -41,9 +41,10 @@ export default function HeroSection() {
     <section className="ambient-glow relative isolate overflow-hidden">
       <div className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full border border-[var(--primary)]/10" />
       <div className="pointer-events-none absolute -right-10 top-24 h-56 w-56 rounded-full border border-[var(--primary)]/10" />
+      <div className="pointer-events-none absolute -left-36 bottom-0 h-80 w-80 rounded-full bg-[var(--primary)]/[0.035] blur-3xl" />
 
       <div className="container-shell relative">
-        <div className="grid items-center gap-10 py-14 sm:py-20 lg:min-h-[650px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:py-20">
+        <div className="grid items-center gap-8 py-12 sm:gap-10 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:py-12 xl:gap-10">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -55,12 +56,20 @@ export default function HeroSection() {
               A COMMUNITY-LED BLOOD DONOR NETWORK
             </div>
 
-            <h1 className="max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.65rem] xl:text-6xl">
-              When someone needs blood,{" "}
-              <span className="brand-text-gradient">every connection counts.</span>
+            <h1 className="max-w-[13ch] text-[clamp(2.9rem,8.5vw,4.1rem)] font-black leading-[0.99] tracking-[-0.055em] sm:text-[clamp(3.5rem,7vw,4.5rem)] lg:max-w-none lg:text-[clamp(3.65rem,4.5vw,4.45rem)] 2xl:text-[4.65rem]">
+              <span className="block whitespace-nowrap">When someone</span>
+              <span className="block whitespace-nowrap">
+                needs <span className="brand-text-gradient">blood,</span>
+              </span>
+              <span className="brand-text-gradient block whitespace-nowrap">
+                every connection
+              </span>
+              <span className="brand-text-gradient block whitespace-nowrap">
+                counts.
+              </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-[var(--muted)] sm:text-lg">
+            <p className="mt-6 max-w-[54ch] text-base leading-7 text-[var(--muted)] sm:mt-7 sm:text-lg sm:leading-8">
               BloodBridge brings people who need blood closer to people willing
               to help. Discover active requests, find donors by location and
               coordinate support through one simple platform.
@@ -90,7 +99,7 @@ export default function HeroSection() {
               <span className="text-[var(--muted)]">A simple way to offer support in your community.</span>
             </div>
 
-            <div className="mt-10 grid gap-4 border-t border-[var(--border)] pt-7 sm:grid-cols-3">
+            <div className="mt-9 grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-3 lg:mt-8">
               {highlights.map(({ icon: Icon, title, description }, index) => (
                 <motion.div
                   key={title}
@@ -111,12 +120,12 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* The 3D blood drop intentionally floats on the page with no card or frame. */}
+          {/* A larger, open visual stage; the 3D blood drop remains free of a card/frame. */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.12, ease: "easeOut" }}
-            className="relative mx-auto flex w-full max-w-[590px] items-center justify-center"
+            className="relative mx-auto flex w-full max-w-[620px] items-center justify-center lg:max-w-none xl:scale-[1.04]"
           >
             <div
               aria-hidden="true"
