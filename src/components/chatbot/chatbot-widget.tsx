@@ -296,22 +296,27 @@ export default function ChatbotWidget() {
         )}
       </AnimatePresence>
 
-      <motion.button
-        type="button"
-        onClick={() => setOpen((current) => !current)}
-        aria-label={open ? "Close BloodBridge AI chat" : "Open BloodBridge AI chat"}
-        aria-expanded={open}
-        className="group flex h-14 items-center gap-2.5 rounded-full bg-[var(--primary)] px-4 text-white shadow-xl shadow-red-950/20 ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]"
-        whileTap={{ scale: 0.97 }}
-      >
-        <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-          {open ? <X size={20} /> : <MessageCircle size={21} />}
-          {!open && (
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--primary)] bg-emerald-300" />
-          )}
-        </span>
-        <span className="pr-1 text-sm font-bold">Chat with AI</span>
-      </motion.button>
+      <AnimatePresence>
+        {!open && (
+          <motion.button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open BloodBridge AI chat"
+            aria-expanded={false}
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            className="group flex h-14 items-center gap-2.5 rounded-full bg-[var(--primary)] px-4 text-white shadow-xl shadow-red-950/20 ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]"
+            whileTap={{ scale: 0.97 }}
+          >
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
+              <MessageCircle size={21} />
+              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--primary)] bg-emerald-300" />
+            </span>
+            <span className="pr-1 text-sm font-bold">Chat with AI</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
