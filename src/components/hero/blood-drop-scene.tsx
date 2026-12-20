@@ -143,7 +143,7 @@ export default function BloodDropScene() {
 
   return (
     <div
-      className="h-[360px] w-full sm:h-[460px] lg:h-[560px] xl:h-[620px]"
+      className="h-[340px] w-full sm:h-[440px] lg:h-[540px]"
       aria-label="An animated three-dimensional blood drop floating among soft orbital rings and particles"
       role="img"
     >
