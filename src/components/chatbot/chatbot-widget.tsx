@@ -88,9 +88,10 @@ export default function ChatbotWidget() {
     const currentQuestion = (suggestedQuestion ?? question).trim();
     if (!currentQuestion || busy) return;
 
+    const userMessageId = nextMessageId.current++;
     setMessages((current) => [
       ...current,
-      { id: nextMessageId.current++, from: "user", text: currentQuestion },
+      { id: userMessageId, from: "user", text: currentQuestion },
     ]);
     setQuestion("");
     setBusy(true);
@@ -120,10 +121,11 @@ export default function ChatbotWidget() {
         );
       }
 
+      const assistantMessageId = nextMessageId.current++;
       setMessages((current) => [
         ...current,
         {
-          id: nextMessageId.current++,
+          id: assistantMessageId,
           from: "assistant",
           text: result.answer || "I couldn't prepare an answer. Please try asking another way.",
           notice: result.notice,
@@ -131,10 +133,11 @@ export default function ChatbotWidget() {
       ]);
       setMode(result.mode === "ai" ? "gemini" : "guidance");
     } catch (error) {
+      const errorMessageId = nextMessageId.current++;
       setMessages((current) => [
         ...current,
         {
-          id: nextMessageId.current++,
+          id: errorMessageId,
           from: "assistant",
           text: error instanceof Error
             ? error.message
