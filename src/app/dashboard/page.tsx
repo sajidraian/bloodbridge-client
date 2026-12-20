@@ -123,7 +123,14 @@ export default function DashboardPage() {
           <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div><p className="text-sm font-semibold text-[var(--primary)]">BloodBridge Workspace</p><h1 className="mt-1 text-3xl font-black">Dashboard</h1></div>
             <div className="flex items-center gap-3">
-              <Link href="/" className="rounded-xl border border-[var(--border)] px-4 py-2 text-sm font-semibold">Visit website</Link>
+              {user && <Link href="/dashboard/profile" className="hidden items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 transition hover:border-[var(--primary)] sm:flex">
+                <ProfileAvatar src={user.avatar} alt="" size={34} className="rounded-full bg-[var(--primary-soft)] text-[var(--primary)]" />
+                <span className="min-w-0 text-left">
+                  <span className="block max-w-32 truncate text-xs font-extrabold">{user.name || "My account"}</span>
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">{user.role || "Member"}</span>
+                </span>
+              </Link>}
+              <Link href="/" className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold hover:border-[var(--primary)] hover:text-[var(--primary)]">Visit website</Link>
               <button onClick={logout} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white md:hidden">Sign out</button>
             </div>
           </header>
