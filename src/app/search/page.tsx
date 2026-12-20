@@ -74,7 +74,7 @@ export default function SearchDonors() {
 
   return (
     <main className="min-h-screen bg-[var(--background)] px-4 py-12 text-[var(--foreground)] sm:px-8 print:bg-white print:px-0 print:py-0">
-      <div className="mx-auto max-w-5xl print:max-w-none">
+      <div className="mx-auto max-w-[1440px] print:max-w-none">
         <Link
           href="/"
           className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)]"
