@@ -16,7 +16,16 @@ function getSession() {
   const localToken = window.localStorage.getItem("bloodbridge_token");
   const token = localToken || window.sessionStorage.getItem("bloodbridge_token");
   const raw = localToken ? window.localStorage.getItem("bloodbridge_user") : window.sessionStorage.getItem("bloodbridge_user");
-  return { token, user: raw ? JSON.parse(raw) as User : null };
+  let user: User | null = null;
+  if (raw) {
+    try {
+      user = JSON.parse(raw) as User;
+    } catch {
+      window.localStorage.removeItem("bloodbridge_user");
+      window.sessionStorage.removeItem("bloodbridge_user");
+    }
+  }
+  return { token, user };
 }
 
 export default function DashboardPage() {
