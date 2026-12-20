@@ -192,7 +192,7 @@ export default function LoginPage() {
 
               {/* Password */}
               <div>
-                <div className="mb-2 flex items-center justify-between">
+                <div className="mb-2">
                   <label
                     htmlFor="password"
                     className="text-sm font-semibold"
@@ -200,12 +200,7 @@ export default function LoginPage() {
                     Password
                   </label>
 
-                  <Link
-                    href="/forgot-password"
-                    className="text-xs font-semibold text-[var(--primary)] hover:underline"
-                  >
-                    Forgot Password?
-                  </Link>
+
                 </div>
 
                 <div className="relative">
