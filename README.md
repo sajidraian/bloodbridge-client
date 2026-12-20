@@ -101,6 +101,13 @@ The frontend communicates with the BloodBridge REST API over HTTP. User profiles
 - The assigned donor can mark the accepted request completed.
 - Confirmation dialogs, loading indicators, empty states, error messages, and toast feedback support important workflows.
 
+### Dashboard layout and profile section
+
+- Full-width dashboard workspace with a desktop sidebar and responsive horizontal navigation on mobile and tablet screens.
+- Dedicated profile summary showing the signed-in user's avatar, name, email, account role, and a shortcut to profile management.
+- Shared BloodBridge color tokens are used across navigation, profile panels, statistic cards, and analytics.
+- Dashboard statistics and charts adapt to available screen width; longer weekly/monthly chart views can scroll horizontally on narrow screens.
+
 ### Donor dashboard
 
 - Welcome panel and account context.
@@ -146,7 +153,7 @@ The frontend communicates with the BloodBridge REST API over HTTP. User profiles
 
 ### Interface and accessibility
 
-- Light and dark theme support.
+- Light and dark theme support with consistent BloodBridge colors across dashboard components.
 - Reusable components for avatars, location selection, confirmation dialogs, and notifications.
 - Lucide React icons.
 - Responsive layouts and accessible labels for key controls.
