@@ -144,6 +144,7 @@ export default function DashboardPage() {
                 { label: "Pending", value: stats?.pendingRequests ?? 0, className: "bg-amber-500" },
                 { label: "In progress", value: stats?.inProgressRequests ?? 0, className: "bg-blue-500" },
                 { label: "Completed", value: stats?.completedRequests ?? 0, className: "bg-green-600" },
+                { label: "Canceled", value: stats?.canceledRequests ?? 0, className: "bg-red-500" },
               ].map((item) => {
                 const total = stats?.totalDonationRequests ?? 0;
                 const width = total ? Math.min(100, (item.value / total) * 100) : 0;
