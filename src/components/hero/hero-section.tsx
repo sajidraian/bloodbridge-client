@@ -47,14 +47,14 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
-            className="relative z-10"
+            className="relative z-10 pl-2 sm:pl-3 lg:pl-0"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-bold tracking-wide text-[var(--muted)] shadow-sm sm:text-sm">
+            <div className="mb-6 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[11px] font-bold tracking-wide text-[var(--muted)] shadow-sm sm:px-4 sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
               A COMMUNITY-LED BLOOD DONOR NETWORK
             </div>
 
-            <h1 className="max-w-[13ch] text-[clamp(2.9rem,8.5vw,4.1rem)] font-black leading-[0.99] tracking-[-0.055em] sm:text-[clamp(3.5rem,7vw,4.5rem)] lg:max-w-none lg:text-[clamp(3.65rem,4.5vw,4.45rem)] 2xl:text-[4.65rem]">
+            <h1 className="max-w-none text-[clamp(2.35rem,8.8vw,3.75rem)] font-black leading-[1.03] tracking-[-0.045em] sm:text-[clamp(3.2rem,7vw,4.35rem)] lg:text-[clamp(3.65rem,4.5vw,4.45rem)] 2xl:text-[4.65rem]">
               <span className="block lg:whitespace-nowrap">When someone</span>
               <span className="block lg:whitespace-nowrap">
                 needs <span className="brand-text-gradient">blood,</span>
