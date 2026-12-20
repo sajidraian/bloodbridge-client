@@ -57,14 +57,14 @@ export default function HeroSection() {
             </div>
 
             <h1 className="max-w-[13ch] text-[clamp(2.9rem,8.5vw,4.1rem)] font-black leading-[0.99] tracking-[-0.055em] sm:text-[clamp(3.5rem,7vw,4.5rem)] lg:max-w-none lg:text-[clamp(3.65rem,4.5vw,4.45rem)] 2xl:text-[4.65rem]">
-              <span className="block whitespace-nowrap">When someone</span>
-              <span className="block whitespace-nowrap">
+              <span className="block lg:whitespace-nowrap">When someone</span>
+              <span className="block lg:whitespace-nowrap">
                 needs <span className="brand-text-gradient">blood,</span>
               </span>
-              <span className="brand-text-gradient block whitespace-nowrap">
+              <span className="brand-text-gradient block lg:whitespace-nowrap">
                 every connection
               </span>
-              <span className="brand-text-gradient block whitespace-nowrap">
+              <span className="brand-text-gradient block lg:whitespace-nowrap">
                 counts.
               </span>
             </h1>
