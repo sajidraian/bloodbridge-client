@@ -20,9 +20,9 @@ export default function LocationSelect({
   className = "", required = true, disabled = false,
 }: Props) {
   const options = getUpazilas(district);
-  const selectClass = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 text-sm outline-none transition focus:border-[var(--primary)]";
+  const selectClass = "min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 py-3 text-base outline-none transition focus:border-[var(--primary)] sm:px-4 sm:text-sm";
   return (
-    <div className={`grid gap-4 sm:grid-cols-2 ${className}`}>
+    <div className={`grid gap-3 sm:grid-cols-2 sm:gap-4 ${className}`}>
       <label className="block text-sm font-semibold">
         {districtName}{required ? " *" : ""}
         <select required={required} value={district} onChange={(e) => {

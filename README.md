@@ -406,3 +406,7 @@ Do not expose backend-only secrets to Vercel frontend variables. Configure Mongo
 **BloodBridge** · Connecting donors. Supporting communities. Sharing hope.
 
 </div>
+
+## Responsive Forms
+
+Forms use a mobile-first layout across registration, sign-in, donation request creation/editing, profile management, and funding. Small screens receive tighter page/card spacing, single-column fields and full-width primary actions; tablet layouts expand into balanced two-column field grids where appropriate. Shared location selectors, avatar uploads, and touch controls follow the same responsive sizing, while form validation, authentication, and API behavior remain unchanged.

@@ -94,7 +94,7 @@ export default function AvatarUploader({
       <ProfileAvatar
         src={preview || value}
         alt="Avatar preview"
-        size={76}
+        size={64}
         className="rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--muted)]"
       />
       <div className="min-w-0 flex-1">
@@ -111,7 +111,7 @@ export default function AvatarUploader({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={disabled || uploading}
-          className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 text-sm font-bold transition hover:border-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 text-sm font-bold transition hover:border-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {uploading ? <LoaderCircle size={17} className="animate-spin" /> : value ? <ImagePlus size={17} /> : <UploadCloud size={17} />}
           {uploading ? "Uploading to ImageBB…" : value ? "Change avatar" : "Upload avatar"}

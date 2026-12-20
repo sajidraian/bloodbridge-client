@@ -308,6 +308,22 @@ a:active {
   .surface {
     border-radius: 1rem;
   }
+
+  /* Keep forms comfortable on touch screens without triggering mobile browser zoom. */
+  form input:not([type="checkbox"]):not([type="radio"]),
+  form textarea,
+  form select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  form textarea {
+    min-height: 112px;
+  }
+
+  form button:not([type="button"]) {
+    min-height: 48px;
+  }
 }
 
 /* Respect accessibility preferences */

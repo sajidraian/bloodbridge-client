@@ -107,9 +107,9 @@ try {
 }
 
 return (
-<main className="ambient-glow flex min-h-[calc(100vh-80px)] items-center justify-center px-4 py-14 sm:py-20">
+<main className="ambient-glow flex min-h-[calc(100vh-80px)] items-start justify-center px-3 py-6 sm:items-center sm:px-4 sm:py-10 lg:py-14">
 <div className="container-shell">
-<div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl lg:grid-cols-2">
+<div className="mx-auto grid max-w-6xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl sm:rounded-3xl lg:grid-cols-2">
 
       {/* Left Side */}
       <motion.div
@@ -162,7 +162,7 @@ return (
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="p-6 sm:p-10 lg:p-12"
+        className="p-4 sm:p-7 md:p-9 lg:p-12"
       >
         {/* Mobile Logo */}
         <div className="mb-8 lg:hidden">
@@ -175,13 +175,13 @@ return (
         </div>
 
         {/* Heading */}
-        <div className="mb-8">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--primary-soft)] px-4 py-2 text-sm font-semibold text-[var(--primary)]">
+        <div className="mb-6 sm:mb-8">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-[var(--primary-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--primary)] sm:mb-4 sm:px-4 sm:py-2 sm:text-sm">
             <Heart size={15} />
             Join Our Community
           </span>
 
-          <h2 className="mb-3 text-3xl font-extrabold sm:text-4xl">
+          <h2 className="mb-2 text-2xl font-extrabold leading-tight sm:mb-3 sm:text-3xl md:text-4xl">
             Create Your Account
           </h2>
 
@@ -191,10 +191,10 @@ return (
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-4">
 
           {/* Full Name */}
-          <div>
+          <div className="sm:col-span-1">
             <label htmlFor="name" className="mb-2 block text-sm font-semibold">
               Full Name *
             </label>
@@ -219,7 +219,7 @@ return (
           </div>
 
           {/* Email */}
-          <div>
+          <div className="sm:col-span-1">
             <label htmlFor="email" className="mb-2 block text-sm font-semibold">
               Email Address *
             </label>
@@ -244,7 +244,7 @@ return (
           </div>
 
           {/* Password */}
-          <div>
+          <div className="sm:col-span-1">
             <label htmlFor="password" className="mb-2 block text-sm font-semibold">
               Password *
             </label>
@@ -282,7 +282,7 @@ return (
           </div>
 
           {/* Confirm Password */}
-          <div>
+          <div className="sm:col-span-1">
             <label htmlFor="confirmPassword" className="mb-2 block text-sm font-semibold">Confirm Password *</label>
             <div className="relative">
               <LockKeyhole size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
@@ -291,7 +291,7 @@ return (
           </div>
 
           {/* ImageBB Avatar Upload */}
-          <div>
+          <div className="sm:col-span-2">
             <label className="mb-2 block text-sm font-semibold">
               Profile Avatar *
             </label>
@@ -308,10 +308,11 @@ return (
             upazila={formData.upazila}
             onDistrictChange={(value) => setFormData((old) => ({ ...old, district: value, upazila: "" }))}
             onUpazilaChange={(value) => setFormData((old) => ({ ...old, upazila: value }))}
+            className="sm:col-span-2"
           />
 
           {/* Blood Group */}
-          <div>
+          <div className="sm:col-span-1">
             <label htmlFor="bloodGroup" className="mb-2 block text-sm font-semibold">
               Blood Group *
             </label>
@@ -337,7 +338,7 @@ return (
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-[var(--primary)]/20 bg-[var(--primary-soft)] px-4 py-3 text-sm text-[var(--primary)]"
+              className="sm:col-span-2 rounded-xl border border-[var(--primary)]/20 bg-[var(--primary-soft)] px-4 py-3 text-sm text-[var(--primary)]"
             >
               {error}
             </div>
@@ -347,7 +348,7 @@ return (
           {success && (
             <div
               role="status"
-              className="rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-600"
+              className="sm:col-span-2 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-600"
             >
               {success}
             </div>
@@ -357,13 +358,13 @@ return (
           <button
             type="submit"
             disabled={isLoading || avatarUploading}
-            className="brand-gradient flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold text-white transition hover:opacity-90"
+            className="brand-gradient flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold text-white transition hover:opacity-90 sm:col-span-2"
           >
             {isLoading ? "Creating Account..." : avatarUploading ? "Uploading Avatar..." : "Create Account"}
             {!isLoading && <ArrowRight size={19} />}
           </button>
 
-          <p className="text-center text-xs leading-5 text-[var(--muted)]">
+          <p className="text-center text-xs leading-5 text-[var(--muted)] sm:col-span-2">
             By creating an account, you agree to provide accurate
             information and use BloodBridge responsibly.
           </p>

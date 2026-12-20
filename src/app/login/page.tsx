@@ -75,9 +75,9 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="ambient-glow flex min-h-[calc(100vh-80px)] items-center justify-center px-4 py-14 sm:py-20">
+    <main className="ambient-glow flex min-h-[calc(100vh-80px)] items-start justify-center px-3 py-6 sm:items-center sm:px-4 sm:py-10 lg:py-14">
       <div className="container-shell">
-        <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl lg:grid-cols-2">
+        <div className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl sm:rounded-3xl lg:grid-cols-2">
 
           {/* Left Side */}
           <motion.div
@@ -134,7 +134,7 @@ export default function LoginPage() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="p-6 sm:p-10 lg:p-12"
+            className="p-4 sm:p-7 md:p-9 lg:p-12"
           >
             <div className="mb-8 lg:hidden">
               <Link href="/" className="inline-flex items-center gap-2">
@@ -145,13 +145,13 @@ export default function LoginPage() {
               </Link>
             </div>
 
-            <div className="mb-8">
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--primary-soft)] px-4 py-2 text-sm font-semibold text-[var(--primary)]">
+            <div className="mb-6 sm:mb-8">
+              <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-[var(--primary-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--primary)] sm:mb-4 sm:px-4 sm:py-2 sm:text-sm">
                 <Heart size={15} />
                 Welcome Back
               </span>
 
-              <h2 className="mb-3 text-3xl font-extrabold sm:text-4xl">
+              <h2 className="mb-2 text-2xl font-extrabold leading-tight sm:mb-3 sm:text-3xl md:text-4xl">
                 Sign In to Your Account
               </h2>
 
@@ -161,7 +161,7 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               {/* Email */}
               <div>
                 <label
@@ -184,7 +184,7 @@ export default function LoginPage() {
                     placeholder="Enter your email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] py-3.5 pl-12 pr-4 text-sm outline-none transition focus:border-[var(--primary)]"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] min-h-12 py-3 pl-12 pr-4 text-base sm:text-sm outline-none transition focus:border-[var(--primary)]"
                     required
                   />
                 </div>
@@ -216,7 +216,7 @@ export default function LoginPage() {
                     placeholder="Enter your password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] py-3.5 pl-12 pr-12 text-sm outline-none transition focus:border-[var(--primary)]"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] min-h-12 py-3 pl-12 pr-12 text-base sm:text-sm outline-none transition focus:border-[var(--primary)]"
                     required
                   />
 
@@ -260,7 +260,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="brand-gradient flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold text-white transition hover:opacity-90"
+                className="brand-gradient flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold text-white transition hover:opacity-90"
               >
                 {isLoading ? "Signing In..." : "Sign In"}
                 {!isLoading && <ArrowRight size={19} />}
