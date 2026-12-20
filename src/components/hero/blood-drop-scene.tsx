@@ -1,118 +1,160 @@
 "use client";
 
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import {
-Float,
-ContactShadows,
-Sparkles,
-} from "@react-three/drei";
-import { useRef } from "react";
+import { Float, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
-function BloodDrop() {
-const dropRef = useRef<THREE.Mesh>(null);
+function BloodDrop({ reducedMotion }: { reducedMotion: boolean }) {
+  const dropRef = useRef<THREE.Mesh>(null);
 
-const points = [
-new THREE.Vector2(0, -1.25),
-new THREE.Vector2(0.35, -1.2),
-new THREE.Vector2(0.58, -0.95),
-new THREE.Vector2(0.68, -0.55),
-new THREE.Vector2(0.62, -0.15),
-new THREE.Vector2(0.45, 0.3),
-new THREE.Vector2(0.25, 0.7),
-new THREE.Vector2(0.08, 1.1),
-new THREE.Vector2(0, 1.3),
-];
+  const geometry = useMemo(() => {
+    const points = [
+      new THREE.Vector2(0, -1.28),
+      new THREE.Vector2(0.22, -1.25),
+      new THREE.Vector2(0.43, -1.12),
+      new THREE.Vector2(0.59, -0.88),
+      new THREE.Vector2(0.66, -0.55),
+      new THREE.Vector2(0.61, -0.18),
+      new THREE.Vector2(0.48, 0.2),
+      new THREE.Vector2(0.3, 0.62),
+      new THREE.Vector2(0.12, 1.02),
+      new THREE.Vector2(0, 1.32),
+    ];
 
-const geometry = new THREE.LatheGeometry(points, 64);
+    return new THREE.LatheGeometry(points, 96);
+  }, []);
 
-useFrame((state, delta) => {
-if (!dropRef.current) return;
+  useFrame((state, delta) => {
+    if (!dropRef.current || reducedMotion) return;
 
-dropRef.current.rotation.y += delta * 0.35;
-dropRef.current.rotation.z =
-  Math.sin(state.clock.elapsedTime * 0.5) * 0.06;
+    const time = state.clock.elapsedTime;
+    dropRef.current.rotation.y += delta * 0.24;
+    dropRef.current.rotation.x = Math.sin(time * 0.42) * 0.045;
+    dropRef.current.rotation.z = Math.sin(time * 0.32) * 0.035;
 
-});
+    const breathing = 1 + Math.sin(time * 1.1) * 0.012;
+    dropRef.current.scale.set(breathing, breathing, breathing);
+  });
 
-return (
-<mesh ref={dropRef} geometry={geometry} castShadow receiveShadow>
-<meshPhysicalMaterial
-     color="#dc2626"
-     roughness={0.16}
-     metalness={0.05}
-     clearcoat={1}
-     clearcoatRoughness={0.08}
-     emissive="#450a0a"
-     emissiveIntensity={0.18}
-   />
-</mesh>
-);
+  return (
+    <mesh ref={dropRef} geometry={geometry} castShadow>
+      <meshPhysicalMaterial
+        color="#c51f35"
+        roughness={0.2}
+        metalness={0.025}
+        clearcoat={1}
+        clearcoatRoughness={0.12}
+        emissive="#4a0714"
+        emissiveIntensity={0.12}
+      />
+    </mesh>
+  );
 }
 
-function SceneContent() {
-return (
-<>
-<ambientLight intensity={1.4} />
+function OrbitRings({ reducedMotion }: { reducedMotion: boolean }) {
+  const orbitRef = useRef<THREE.Group>(null);
 
-  <directionalLight
-    position={[4, 5, 5]}
-    intensity={3}
-    castShadow
-  />
+  useFrame((_, delta) => {
+    if (!orbitRef.current || reducedMotion) return;
+    orbitRef.current.rotation.y += delta * 0.055;
+    orbitRef.current.rotation.z += delta * 0.025;
+  });
 
-  <pointLight
-    position={[-4, 2, 3]}
-    intensity={35}
-    color="#ff8a8a"
-  />
+  return (
+    <group ref={orbitRef} rotation={[0.82, 0.15, -0.35]}>
+      <mesh>
+        <torusGeometry args={[1.55, 0.008, 10, 160]} />
+        <meshBasicMaterial color="#d65a68" transparent opacity={0.34} />
+      </mesh>
+      <mesh rotation={[0.6, 0.25, 0.1]}>
+        <torusGeometry args={[1.38, 0.006, 10, 160]} />
+        <meshBasicMaterial color="#e9a1a8" transparent opacity={0.32} />
+      </mesh>
+      <mesh rotation={[1.1, 0.3, 0.5]}>
+        <torusGeometry args={[1.72, 0.004, 8, 160]} />
+        <meshBasicMaterial color="#d65a68" transparent opacity={0.17} />
+      </mesh>
 
-  <pointLight
-    position={[3, -2, -3]}
-    intensity={20}
-    color="#ffffff"
-  />
+      <mesh position={[1.55, 0, 0]}>
+        <sphereGeometry args={[0.045, 20, 20]} />
+        <meshBasicMaterial color="#e17883" />
+      </mesh>
+      <mesh position={[-1.38, 0, 0]}>
+        <sphereGeometry args={[0.032, 16, 16]} />
+        <meshBasicMaterial color="#f0b4ba" />
+      </mesh>
+    </group>
+  );
+}
 
-  <Float
-    speed={2}
-    rotationIntensity={0.25}
-    floatIntensity={0.65}
-  >
-    <BloodDrop />
-  </Float>
+function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
+  return (
+    <>
+      <ambientLight intensity={1.15} />
+      <directionalLight position={[4, 5, 5]} intensity={2.15} />
+      <pointLight position={[-3.5, 2.5, 3]} intensity={7} color="#ff8b9a" />
+      <pointLight position={[3, -2, -2]} intensity={4} color="#ffffff" />
 
-  <Sparkles
-    count={35}
-    scale={4}
-    size={2}
-    speed={0.4}
-    opacity={0.55}
-    color="#f87171"
-  />
+      <OrbitRings reducedMotion={reducedMotion} />
 
-  <ContactShadows
-    position={[0, -1.55, 0]}
-    opacity={0.35}
-    scale={4}
-    blur={2.5}
-    far={4}
-  />
-</>
+      <Float
+        speed={reducedMotion ? 0 : 1.15}
+        rotationIntensity={reducedMotion ? 0 : 0.12}
+        floatIntensity={reducedMotion ? 0 : 0.28}
+      >
+        <BloodDrop reducedMotion={reducedMotion} />
+      </Float>
 
-);
+      <Sparkles
+        count={42}
+        scale={[4.1, 4.1, 2.2]}
+        size={2.1}
+        speed={reducedMotion ? 0 : 0.22}
+        opacity={0.42}
+        color="#e88b96"
+      />
+      <Sparkles
+        count={16}
+        scale={[3.1, 3.1, 1.8]}
+        size={3}
+        speed={reducedMotion ? 0 : 0.12}
+        opacity={0.2}
+        color="#ffffff"
+      />
+    </>
+  );
 }
 
 export default function BloodDropScene() {
-return (
-<div className="h-[360px] w-full sm:h-[440px] lg:h-[540px]">
-<Canvas
-camera={{ position: [0, 0, 5], fov: 40 }}
-dpr={[1, 1.5]}
-gl={{ antialias: true, alpha: true }}
-shadows
->
-<SceneContent />
-</Canvas>
-</div>
-);
+  const [reducedMotion, setReducedMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  return (
+    <div
+      className="h-[340px] w-full sm:h-[440px] lg:h-[540px]"
+      aria-label="An animated three-dimensional blood drop floating among soft orbital rings and particles"
+      role="img"
+    >
+      <Canvas
+        camera={{ position: [0, 0, 5.35], fov: 39 }}
+        dpr={[1, 1.5]}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        frameloop={reducedMotion ? "demand" : "always"}
+      >
+        <SceneContent reducedMotion={reducedMotion} />
+      </Canvas>
+    </div>
+  );
 }
