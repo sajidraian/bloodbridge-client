@@ -125,7 +125,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.94, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.12, ease: "easeOut" }}
-            className="relative mx-auto flex w-full max-w-[620px] items-center justify-center lg:max-w-none xl:scale-[1.04]"
+            className="relative mx-auto flex w-full max-w-[590px] items-center justify-center"
           >
             <div
               aria-hidden="true"
