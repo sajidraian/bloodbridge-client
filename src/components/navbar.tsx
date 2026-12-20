@@ -10,7 +10,6 @@ import {
   X,
   ArrowUpRight,
   HeartHandshake,
-  UserRound,
   LogOut,
   LayoutDashboard,
   Wallet,
