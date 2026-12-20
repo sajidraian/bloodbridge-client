@@ -43,6 +43,8 @@ export default function ChatbotWidget() {
   const nextMessageId = useRef(2);
   const messageListRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -71,11 +73,18 @@ export default function ChatbotWidget() {
   }, [messages, busy]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      if (wasOpen.current) launcherRef.current?.focus();
+      wasOpen.current = false;
+      return;
+    }
+
+    wasOpen.current = true;
     const timer = window.setTimeout(() => inputRef.current?.focus(), 120);
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+
     window.addEventListener("keydown", closeOnEscape);
     return () => {
       window.clearTimeout(timer);
@@ -167,14 +176,15 @@ export default function ChatbotWidget() {
       <AnimatePresence>
         {open && (
           <motion.section
+            id="bloodbridge-chat-panel"
             role="dialog"
             aria-modal="false"
-            aria-label="BloodBridge AI chat"
+            aria-labelledby="bloodbridge-chat-title"
             initial={{ opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute bottom-[4.5rem] right-0 flex h-[min(620px,calc(100svh-7.5rem))] w-[min(390px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-slate-950/20 max-[480px]:fixed max-[480px]:inset-x-3 max-[480px]:bottom-3 max-[480px]:top-3 max-[480px]:h-auto max-[480px]:w-auto"
+            className="absolute bottom-[4.75rem] right-0 flex h-[min(640px,calc(100svh-7.5rem))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_80px_rgba(15,23,42,0.22)] ring-1 ring-slate-950/5 max-[480px]:fixed max-[480px]:inset-x-2 max-[480px]:bottom-2 max-[480px]:top-2 max-[480px]:h-auto max-[480px]:w-auto max-[480px]:rounded-2xl"
           >
             <header className="brand-gradient flex shrink-0 items-center justify-between gap-3 px-4 py-4 text-white sm:px-5">
               <div className="flex min-w-0 items-center gap-3">
@@ -182,9 +192,9 @@ export default function ChatbotWidget() {
                   <Bot size={23} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-base font-extrabold">BloodBridge AI</span>
+                  <span id="bloodbridge-chat-title" className="block truncate text-base font-extrabold">BloodBridge AI</span>
                   <span className="mt-0.5 flex items-center gap-1.5 text-xs text-white/80">
-                    <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-300" : "bg-white/60"}`} />
+                    <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-300" : mode === "checking" ? "animate-pulse bg-amber-200" : "bg-rose-200"}`} />
                     {statusText}
                   </span>
                 </span>
@@ -302,21 +312,28 @@ export default function ChatbotWidget() {
       <AnimatePresence>
         {!open && (
           <motion.button
+            ref={launcherRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open BloodBridge AI chat"
-            aria-expanded={false}
+            aria-controls="bloodbridge-chat-panel"
+            aria-expanded={open}
+            title="Chat with BloodBridge AI"
             initial={{ opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            className="group flex h-14 items-center gap-2.5 rounded-full bg-[var(--primary)] px-4 text-white shadow-xl shadow-red-950/20 ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]"
-            whileTap={{ scale: 0.97 }}
+            exit={{ opacity: 0, y: 8, scale: 1 }}
+            className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[var(--primary)] text-white shadow-[0_12px_32px_rgba(135,20,38,0.28)] ring-4 ring-[var(--surface)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] hover:shadow-[0_16px_38px_rgba(135,20,38,0.34)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]"
+            whileTap={{ scale: 0.96 }}
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-              <MessageCircle size={21} />
-              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--primary)] bg-emerald-300" />
+            <MessageCircle size={23} strokeWidth={2.1} />
+            <span
+              className={`absolute right-0 top-0 h-3.5 w-3.5 rounded-full border-[3px] border-[var(--surface)] ${isAvailable ? "bg-emerald-400" : mode === "checking" ? "animate-pulse bg-amber-300" : "bg-rose-400"}`}
+              aria-hidden="true"
+            />
+            <span className="pointer-events-none absolute bottom-[calc(100%+0.75rem)] right-0 w-max max-w-[min(16rem,calc(100vw-2rem))] translate-y-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-left text-xs font-semibold text-[var(--foreground)] opacity-0 shadow-xl transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+              Chat with BloodBridge AI
+              <span className="mt-0.5 block text-[10px] font-normal text-[var(--muted)]">Help with donors and the platform</span>
             </span>
-            <span className="pr-1 text-sm font-bold">Chat with AI</span>
           </motion.button>
         )}
       </AnimatePresence>
