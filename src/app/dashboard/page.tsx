@@ -9,7 +9,7 @@ import { Activity, Droplets, HeartHandshake, LayoutDashboard, LogOut, PlusCircle
 
 type User = { id?: string; name?: string; email?: string; role?: string; avatar?: string };
 type Donation = { _id: string; recipientName: string; recipientDistrict: string; recipientUpazila: string; bloodGroup: string; donationDate: string; donationTime: string; status: string; donorName?: string; donorEmail?: string };
-type Stats = { totalUsers: number; totalDonationRequests: number; pendingRequests: number; inProgressRequests: number; completedRequests: number; totalFunding: number; totalDonors: number };
+type Stats = { totalUsers: number; totalDonationRequests: number; pendingRequests: number; inProgressRequests: number; completedRequests: number; canceledRequests: number; totalFunding: number; totalDonors: number; totalVolunteers: number; currency: string };
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 function getSession() {
@@ -42,10 +42,11 @@ export default function DashboardPage() {
         if (currentUser) setUser(currentUser);
         if (currentUser?.role === "admin" || currentUser?.role === "volunteer") {
           const statsResponse = await fetch(`${API}/api/stats`, { headers });
-          if (statsResponse.ok) {
-            const result = await statsResponse.json();
-            if (result.success) setStats(result.data);
+          const statsResult = await statsResponse.json();
+          if (!statsResponse.ok || !statsResult.success || !statsResult.data) {
+            throw new Error(statsResult.message || "Unable to load dashboard statistics.");
           }
+          setStats(statsResult.data);
         } else {
           const requestResponse = await fetch(`${API}/api/donations/my`, { headers });
           if (requestResponse.ok) {
