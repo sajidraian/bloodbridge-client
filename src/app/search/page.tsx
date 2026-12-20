@@ -149,7 +149,7 @@ export default function SearchDonors() {
                   {rows.length} donor{rows.length === 1 ? "" : "s"} found
                 </h2>
                 <p className="mt-1 text-sm text-[var(--muted)]">
-                  Export the current search results for offline reference.
+                  Opens the print dialog; choose “Save as PDF” to download the results.
                 </p>
               </div>
 
