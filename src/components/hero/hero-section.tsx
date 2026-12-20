@@ -41,28 +41,28 @@ export default function HeroSection() {
     <section className="ambient-glow relative isolate overflow-hidden">
       <div className="pointer-events-none absolute -left-36 bottom-0 h-80 w-80 rounded-full bg-[var(--primary)]/[0.035] blur-3xl" />
 
-      <div className="container-shell relative">
-        <div className="grid items-center gap-8 py-12 sm:gap-10 sm:py-16 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:py-12 xl:gap-10">
+      <div className="hero-shell relative">
+        <div className="grid items-center gap-8 py-12 sm:gap-10 sm:py-16 xl:min-h-[calc(100svh-72px)] xl:grid-cols-[1.08fr_0.92fr] xl:gap-12 xl:py-12 2xl:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
-            className="relative z-10 pl-2 sm:pl-3 lg:pl-0"
+            className="relative z-10"
           >
             <div className="mb-6 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[11px] font-bold tracking-wide text-[var(--muted)] shadow-sm sm:px-4 sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
               A COMMUNITY-LED BLOOD DONOR NETWORK
             </div>
 
-            <h1 className="max-w-none text-[clamp(2.35rem,8.8vw,3.75rem)] font-black leading-[1.03] tracking-[-0.045em] sm:text-[clamp(3.2rem,7vw,4.35rem)] lg:text-[clamp(3.65rem,4.5vw,4.45rem)] 2xl:text-[4.65rem]">
-              <span className="block lg:whitespace-nowrap">When someone</span>
-              <span className="block lg:whitespace-nowrap">
+            <h1 className="max-w-none text-[clamp(2.35rem,8.8vw,3.75rem)] font-black leading-[1.03] tracking-[-0.045em] sm:text-[clamp(3.2rem,7vw,4.35rem)] lg:text-[clamp(3.65rem,4.5vw,4.45rem)] xl:text-[clamp(3.25rem,3.8vw,4.15rem)] 2xl:text-[4.35rem]">
+              <span className="block xl:whitespace-nowrap">When someone</span>
+              <span className="block xl:whitespace-nowrap">
                 needs <span className="brand-text-gradient">blood,</span>
               </span>
-              <span className="brand-text-gradient block lg:whitespace-nowrap">
+              <span className="brand-text-gradient block xl:whitespace-nowrap">
                 every connection
               </span>
-              <span className="brand-text-gradient block lg:whitespace-nowrap">
+              <span className="brand-text-gradient block xl:whitespace-nowrap">
                 counts.
               </span>
             </h1>
