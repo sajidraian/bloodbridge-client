@@ -170,12 +170,15 @@ The theme preference is local to the current browser; it is not an account setti
 
 > Funding is restricted to **Stripe test mode**. Do not use live payment credentials for development or assignment testing.
 
-### BloodBridge information assistant
+### BloodBridge AI chat
 
-- Chat interface accepts questions in Bangla or English.
-- Optional Gemini-powered responses when the backend has a Gemini API key.
-- Built-in educational knowledge-base fallback when Gemini is not configured or is unavailable.
-- The assistant provides general information only; it does not diagnose, determine personal donation eligibility, prescribe treatment, or decide transfusion compatibility.
+- A compact floating chat launcher is available across the application without taking up homepage content space.
+- Responsive chat panel: anchored conversation window on desktop and a near-full-screen chat experience on small phones.
+- Suggested starter questions, typing feedback, status indicator, accessible close button and Escape-key support.
+- Questions and answers can be written in Bangla or English.
+- Recent conversation context is sent with follow-up questions (limited to the latest eight messages).
+- Optional Gemini-powered answers with a built-in BloodBridge guidance fallback when Gemini is not configured or available.
+- The assistant explains supported website flows and general blood-donation information; it cannot perform account actions, contact donors, diagnose, determine personal donation eligibility, prescribe treatment or decide transfusion compatibility.
 
 ### Interface and accessibility
 
@@ -207,7 +210,7 @@ Stored status values:
 
 | Route | Purpose | Access |
 | --- | --- | --- |
-| **/** | Landing page, featured requests, assistant, contact form | Public |
+| **/** | Landing page, featured requests and contact form; floating AI chat is available globally | Public |
 | **/about** | Platform background and community values | Public |
 | **/search** | Search active donors and export results as PDF | Public |
 | **/donation-requests** | Browse pending donation requests | Public |
