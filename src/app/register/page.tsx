@@ -85,7 +85,7 @@ try {
   const response = await fetch(apiUrl + "/api/auth/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(({ confirmPassword, ...payload }) => ({ ...payload, email: payload.email.trim().toLowerCase(), role: "donor" }))(formData),
+    body: JSON.stringify((({ confirmPassword, ...payload }) => ({ ...payload, email: payload.email.trim().toLowerCase(), role: "donor" }))(formData)),
   });
   const result = await response.json();
   if (!response.ok || !result.success) throw new Error(result.message || "Registration failed. Please try again.");
