@@ -88,7 +88,7 @@ export default function DonationTrendsChart({ data, loading, error }: Props) {
           className="mt-5"
         >
           <div className="flex h-64 items-end gap-2 border-b border-[var(--border)] px-1 sm:gap-3">
-            {points.map((point, index) => {
+            {points.map((point) => {
               const height = point.count === 0 ? 2 : Math.max(8, (point.count / maximum) * 100);
               return (
                 <div
