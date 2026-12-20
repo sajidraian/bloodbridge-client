@@ -162,39 +162,42 @@ export default function DashboardPage() {
             </div>
           </header>
           <nav className="mb-6 flex gap-2 overflow-x-auto pb-2 xl:hidden">{nav.map(item => <Link key={item.href} href={item.href} className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold">{item.label}</Link>)}</nav>
-          <section
-            aria-label="User profile summary"
-            className="surface mb-6 flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-          >
-            <div className="flex min-w-0 items-center gap-4">
-              <ProfileAvatar
-                src={user?.avatar}
-                alt={user?.name ? `${user.name} profile avatar` : "Your profile avatar"}
-                size={64}
-                className="shrink-0 rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)]"
-              />
-              <div className="min-w-0">
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--primary)]">
-                  Account profile
-                </p>
-                <h2 className="mt-1 truncate text-lg font-black sm:text-xl">
-                  {user?.name || "BloodBridge member"}
-                </h2>
-                <p className="mt-0.5 break-all text-sm text-[var(--muted)]">
-                  {user?.email || "Account details"}
-                </p>
-                <span className="mt-2 inline-flex rounded-full bg-[var(--primary-soft)] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--primary)]">
-                  {user?.role || "Member"}
-                </span>
-              </div>
-            </div>
-            <Link
-              href="/dashboard/profile"
-              className="inline-flex shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-5 py-3 text-sm font-bold text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
+          {user && (
+            <section
+              aria-label="User profile summary"
+              className="surface mb-6 flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
             >
-              View profile
-            </Link>
-          </section>
+              <div className="flex min-w-0 items-center gap-4">
+                <ProfileAvatar
+                  src={user?.avatar}
+                  alt={user?.name ? `${user.name} profile avatar` : "Your profile avatar"}
+                  size={64}
+                  className="shrink-0 rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)]"
+                />
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--primary)]">
+                    Account profile
+                  </p>
+                  <h2 className="mt-1 truncate text-lg font-black sm:text-xl">
+                    {user?.name || "BloodBridge member"}
+                  </h2>
+                  <p className="mt-0.5 break-all text-sm text-[var(--muted)]">
+                    {user?.email || "Account details"}
+                  </p>
+                  <span className="mt-2 inline-flex rounded-full bg-[var(--primary-soft)] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--primary)]">
+                    {user?.role || "Member"}
+                  </span>
+                </div>
+              </div>
+              <Link
+                href="/dashboard/profile"
+                className="inline-flex shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-5 py-3 text-sm font-bold text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
+              >
+                View profile
+              </Link>
+            </section>
+          )}
+
           {loading ? <div className="surface p-8 text-[var(--muted)]">Loading your dashboard…</div> : error ? <div role="alert" className="rounded-2xl border border-red-300 bg-red-50 p-5 text-red-700">{error}</div> : <>
             <div className="mb-8 rounded-3xl bg-gradient-to-r from-red-700 to-rose-500 p-7 text-white shadow-lg sm:p-9">
               <p className="text-sm font-semibold text-white/80">{isStaff ? `${user?.role} control panel` : "Your donor space"}</p>
