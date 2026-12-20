@@ -5,7 +5,6 @@ import { useState } from "react";
 import {
   Mail,
   MapPin,
-  Phone,
   Send,
   
   MessageCircle,
@@ -13,22 +12,16 @@ import {
 
 const contactInfo = [
   {
-    icon: Mail,
-    title: "Email Us",
-    value: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "Support email to be configured",
-    description: "Send us your questions anytime.",
-  },
-  {
-    icon: Phone,
-    title: "Call Us",
-    value: process.env.NEXT_PUBLIC_CONTACT_PHONE || "Contact number to be configured",
-    description: "Our support team is here to help.",
+    icon: MessageCircle,
+    title: "Send a message",
+    value: "Use the contact form",
+    description: "Share a question, suggestion or feedback with the BloodBridge team.",
   },
   {
     icon: MapPin,
-    title: "Our Location",
+    title: "Community",
     value: "Bangladesh",
-    description: "Connecting blood donors nationwide.",
+    description: "A digital space connecting people and local donor communities.",
   },
 ];
 
@@ -61,9 +54,7 @@ export default function ContactSection() {
           </h2>
 
           <p className="text-base leading-7 text-[var(--muted)] sm:text-lg">
-            Have questions or suggestions? Reach out to our
-            team. Together, we can make blood donation easier
-            and more accessible.
+            Have a question or suggestion? Send a message through the form below. BloodBridge is designed to make donor discovery and request coordination easier for local communities.
           </p>
         </motion.div>
 
