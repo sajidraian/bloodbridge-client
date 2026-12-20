@@ -26,6 +26,8 @@ A responsive blood-donation community platform that helps people discover donors
 - [Application routes](#-application-routes)
 - [Search results PDF export](#-search-results-pdf-export)
 - [Admin dashboard analytics](#-admin-dashboard-analytics)
+- [Responsive forms](#-responsive-forms)
+- [Theme preferences](#-theme-preferences)
 - [Roles and permissions](#-roles-and-permissions)
 - [Frontend architecture](#-frontend-architecture)
 - [Technology stack](#-technology-stack)
@@ -108,6 +110,30 @@ The frontend communicates with the BloodBridge REST API over HTTP. User profiles
 - Shared BloodBridge color tokens are used across navigation, profile panels, statistic cards, and analytics.
 - Dashboard statistics and charts adapt to available screen width; longer weekly/monthly chart views can scroll horizontally on narrow screens.
 
+## 📱 Responsive forms
+
+BloodBridge form layouts adapt to the available screen width instead of shrinking the desktop layout onto a phone.
+
+- **Mobile:** single-column fields, reduced page and card padding, readable headings, compact vertical spacing, and full-width primary actions.
+- **Tablet:** balanced two-column field grids where that improves scanning and completion; long or grouped controls remain full width.
+- **Desktop:** the wider form presentation is retained, with the existing two-panel authentication layout available on large screens.
+- Registration, sign-in, donation-request creation and editing, profile updates, and funding forms use the responsive form treatment.
+- Shared district/upazila selectors and the avatar uploader also adapt to narrow screens.
+- Small-screen form controls use touch-friendly sizing, including a 48 px minimum control height and 16 px text sizing to avoid automatic mobile browser zoom.
+
+These changes affect presentation only. Existing form validation, authentication, API payloads, role permissions, and backend workflows are unchanged.
+
+## 🌓 Theme preferences
+
+The theme control cycles through **Light → Dark → System**. The selected preference is saved in the browser under `bloodbridge-theme`.
+
+- **Light** and **Dark** remain selected after refreshing or reopening the site.
+- **System** follows the device's `prefers-color-scheme` setting and responds when the operating-system theme changes.
+- When no saved preference exists, BloodBridge starts in **System** mode.
+- A small pre-interaction theme bootstrap applies the saved choice before the page becomes interactive, reducing the flash of the wrong theme during initial rendering.
+
+The theme preference is local to the current browser; it is not an account setting synchronized between devices.
+
 ### Donor dashboard
 
 - Welcome panel and account context.
@@ -153,7 +179,7 @@ The frontend communicates with the BloodBridge REST API over HTTP. User profiles
 
 ### Interface and accessibility
 
-- Light and dark theme support with consistent BloodBridge colors across dashboard components.
+- Light, dark, and system theme modes with a consistent BloodBridge color palette. Explicit Light/Dark choices persist across refreshes; System follows the device appearance setting.
 - Reusable components for avatars, location selection, confirmation dialogs, and notifications.
 - Lucide React icons.
 - Responsive layouts and accessible labels for key controls.
@@ -407,6 +433,3 @@ Do not expose backend-only secrets to Vercel frontend variables. Configure Mongo
 
 </div>
 
-## Responsive Forms
-
-Forms use a mobile-first layout across registration, sign-in, donation request creation/editing, profile management, and funding. Small screens receive tighter page/card spacing, single-column fields and full-width primary actions; tablet layouts expand into balanced two-column field grids where appropriate. Shared location selectors, avatar uploads, and touch controls follow the same responsive sizing, while form validation, authentication, and API behavior remain unchanged.
