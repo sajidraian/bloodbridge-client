@@ -76,9 +76,9 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.55, ease: "easeOut" }}
-      className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-xl"
+      className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--surface)]/95 shadow-sm shadow-slate-900/[0.02] backdrop-blur-xl"
     >
-      <nav className="container-shell flex h-[76px] items-center justify-between gap-4">
+      <nav className="container-shell flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <span className="brand-gradient flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg">
             <Droplet size={25} fill="white" />
@@ -91,7 +91,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 xl:flex">
+        <div className="hidden items-center gap-1.5 2xl:flex">
           {visibleNavigation.map((item, index) => (
             <motion.div
               key={item.name}
@@ -101,7 +101,7 @@ export default function Navbar() {
             >
               <Link
                 href={item.href}
-                className="rounded-full px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]"
+                className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-[var(--muted)] transition hover:bg-[var(--primary-soft)] hover:text-[var(--primary)]"
               >
                 {item.name}
               </Link>
@@ -109,7 +109,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 2xl:flex">
           <ThemeToggle />
           {user ? (
             <div className="relative">
@@ -118,7 +118,7 @@ export default function Navbar() {
                 onClick={() => setMenu(!menu)}
                 aria-expanded={menu}
                 aria-label="Open account menu"
-                className="flex items-center gap-2 rounded-full border border-[var(--border)] p-1.5 pr-3"
+                className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] p-1.5 pr-3 shadow-sm hover:border-[var(--primary)]"
               >
                 <ProfileAvatar
                   src={user.avatar}
@@ -189,7 +189,7 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 2xl:hidden">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -208,7 +208,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] md:hidden"
+            className="overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] 2xl:hidden"
           >
             <div className="container-shell flex flex-col gap-1 py-4">
               {visibleNavigation.map((item) => (
