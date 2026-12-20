@@ -20,6 +20,12 @@ const ThemeContext = createContext<ThemeContextType | undefined>(
   undefined
 );
 
+const THEME_STORAGE_KEY = "bloodbridge-theme";
+
+function isTheme(value: string | null): value is Theme {
+  return value === "light" || value === "dark" || value === "system";
+}
+
 function applyTheme(theme: Theme) {
   const isDark =
     theme === "dark" ||
@@ -27,10 +33,7 @@ function applyTheme(theme: Theme) {
       window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   document.documentElement.classList.toggle("dark", isDark);
-
-  document.documentElement.style.colorScheme = isDark
-    ? "dark"
-    : "light";
+  document.documentElement.style.colorScheme = isDark ? "dark" : "light";
 }
 
 export function useTheme() {
@@ -49,31 +52,50 @@ export default function ThemeProvider({
   children: ReactNode;
 }) {
   const [theme, setTheme] = useState<Theme>("system");
+  const [isInitialized, setIsInitialized] = useState(false);
 
-  // Apply theme and save preference
+  // Restore the user's saved choice before writing any preference.
+  // This prevents the default "system" state from overwriting a saved theme.
   useEffect(() => {
+    let savedTheme: Theme = "system";
+
+    try {
+      const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (isTheme(storedTheme)) {
+        savedTheme = storedTheme;
+      }
+    } catch {
+      // Keep the system preference when browser storage is unavailable.
+    }
+
+    setTheme(savedTheme);
+    applyTheme(savedTheme);
+    setIsInitialized(true);
+  }, []);
+
+  // Persist only after the saved preference has been restored.
+  useEffect(() => {
+    if (!isInitialized) return;
+
     applyTheme(theme);
-    localStorage.setItem("bloodbridge-theme", theme);
-  }, [theme]);
 
-  // Listen for system theme changes
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // The selected theme still applies for the current page session.
+    }
+  }, [theme, isInitialized]);
+
+  // Follow OS appearance changes only while the user has selected "system".
   useEffect(() => {
-    if (theme !== "system") return;
+    if (!isInitialized || theme !== "system") return;
 
-    const mediaQuery = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    );
-
-    const handleChange = () => {
-      applyTheme("system");
-    };
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = () => applyTheme("system");
 
     mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
-  }, [theme]);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, [theme, isInitialized]);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
