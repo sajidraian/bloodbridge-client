@@ -39,8 +39,6 @@ const highlights = [
 export default function HeroSection() {
   return (
     <section className="ambient-glow relative isolate overflow-hidden">
-      <div className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full border border-[var(--primary)]/10" />
-      <div className="pointer-events-none absolute -right-10 top-24 h-56 w-56 rounded-full border border-[var(--primary)]/10" />
       <div className="pointer-events-none absolute -left-36 bottom-0 h-80 w-80 rounded-full bg-[var(--primary)]/[0.035] blur-3xl" />
 
       <div className="container-shell relative">
@@ -135,14 +133,29 @@ export default function HeroSection() {
                   "radial-gradient(ellipse at center, rgba(193,43,58,0.16) 0%, rgba(193,43,58,0.055) 42%, transparent 72%)",
               }}
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--primary)]/10"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[91%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[var(--primary)]/10"
-            />
+            <div className="pointer-events-none absolute left-[1%] top-[18%] z-20 hidden max-w-[132px] lg:block">
+              <span className="mb-3 block h-px w-8 bg-[var(--primary)]" />
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[var(--primary)]">
+                01 / GIVE
+              </p>
+              <p className="mt-2 text-xl font-black leading-tight tracking-[-0.04em] text-[var(--foreground)]">
+                A little help.
+                <br />
+                A lasting hope.
+              </p>
+            </div>
+            <div className="pointer-events-none absolute bottom-[17%] right-0 z-20 hidden max-w-[148px] text-right lg:block">
+              <span className="mb-3 ml-auto block h-px w-8 bg-[var(--primary)]" />
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--primary)]">
+                EVERY DROP
+              </p>
+              <p className="mt-1 text-2xl font-black tracking-[-0.05em] text-[var(--foreground)]">
+                Matters.
+              </p>
+              <p className="mt-1 text-[10px] leading-4 text-[var(--muted)]">
+                One community. Countless ways to care.
+              </p>
+            </div>
             <div className="relative z-10 w-full">
               <BloodDropScene />
             </div>
