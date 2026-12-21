@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Bot,
@@ -26,6 +26,67 @@ const suggestions = [
   "How can I create a donation request?",
   "How should I prepare for donation?",
 ];
+
+function renderInlineText(text: string): ReactNode[] {
+  return text.split(/(\\*\\*.*?\\*\\*)/g).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return <strong key={index} className="font-bold">{part.slice(2, -2)}</strong>;
+    }
+    return part;
+  });
+}
+
+function renderAssistantMessage(text: string): ReactNode[] {
+  // Gemini may return escaped Markdown markers such as \\*\\*bold\\*\\*.
+  const normalized = text.replace(/\\\\\\*/g, "*").replace(/\\\\_/g, "_").trim();
+  const lines = normalized.split(/\\r?\\n/);
+  const blocks: ReactNode[] = [];
+  let paragraph: string[] = [];
+  let orderedItems: string[] = [];
+  let blockKey = 0;
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    blocks.push(
+      <p key={blockKey++} className="mb-2 last:mb-0">
+        {renderInlineText(paragraph.join(" "))}
+      </p>
+    );
+    paragraph = [];
+  };
+
+  const flushList = () => {
+    if (!orderedItems.length) return;
+    blocks.push(
+      <ol key={blockKey++} className="my-2 list-decimal space-y-1 pl-5 marker:font-semibold">
+        {orderedItems.map((item, index) => (
+          <li key={index} className="pl-1">{renderInlineText(item)}</li>
+        ))}
+      </ol>
+    );
+    orderedItems = [];
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    const numberedItem = line.match(/^\\d+[.)]\\s+(.+)$/);
+
+    if (!line) {
+      flushParagraph();
+      flushList();
+    } else if (numberedItem) {
+      flushParagraph();
+      orderedItems.push(numberedItem[1]);
+    } else {
+      flushList();
+      paragraph.push(line);
+    }
+  }
+
+  flushParagraph();
+  flushList();
+  return blocks;
+}
 
 export default function ChatbotWidget() {
   const [open, setOpen] = useState(false);
@@ -182,7 +243,7 @@ export default function ChatbotWidget() {
 
   const statusText =
     mode === "gemini"
-      ? "Gemini AI connected"
+      ? "Gemini connected"
       : mode === "guidance"
         ? "Built-in guidance mode"
         : mode === "unavailable"
@@ -214,7 +275,7 @@ export default function ChatbotWidget() {
                 <span className="min-w-0">
                   <span id="bloodbridge-chat-title" className="block truncate text-base font-extrabold">BloodBridge AI</span>
                   <span className="mt-0.5 flex items-center gap-1.5 text-xs text-white/85">
-                    <span className="font-bold tracking-wide">AI CHATBOT</span>
+                    <span className="font-bold tracking-wide">CHATBOT</span>
                     <span aria-hidden="true">·</span>
                     <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-300" : mode === "checking" ? "animate-pulse bg-amber-200" : "bg-rose-200"}`} />
                     {statusText}
@@ -259,7 +320,7 @@ export default function ChatbotWidget() {
                         : "rounded-tl-md bg-[var(--surface-secondary)] text-[var(--foreground)]"
                     }`}
                   >
-                    {message.text}
+                    {message.from === "assistant" ? renderAssistantMessage(message.text) : message.text}
                     {message.notice && (
                       <p className="mt-2 border-t border-current/10 pt-2 text-xs leading-5 opacity-75">
                         {message.notice}
