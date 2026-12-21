@@ -56,10 +56,10 @@ export default function ChatbotWidget() {
       })
       .then((result) => {
         if (
-          result.assistantName !== "BloodBridge AI" ||
-          result.assistantType !== "AI chatbot"
+          (result.assistantName && result.assistantName !== "BloodBridge AI") ||
+          (result.assistantType && result.assistantType !== "AI chatbot")
         ) {
-          throw new Error("BloodBridge AI chatbot service identity could not be verified.");
+          throw new Error("The chatbot service returned an unexpected identity.");
         }
 
         setMode(
@@ -144,10 +144,10 @@ export default function ChatbotWidget() {
       }
 
       if (
-        result.assistantName !== "BloodBridge AI" ||
-        result.assistantType !== "AI chatbot"
+        (result.assistantName && result.assistantName !== "BloodBridge AI") ||
+        (result.assistantType && result.assistantType !== "AI chatbot")
       ) {
-        throw new Error("The BloodBridge AI chatbot response could not be verified. Please try again.");
+        throw new Error("The chatbot service returned an unexpected identity. Please try again.");
       }
 
       const assistantMessageId = nextMessageId.current++;
