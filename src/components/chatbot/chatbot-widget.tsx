@@ -36,7 +36,7 @@ export default function ChatbotWidget() {
     {
       id: 1,
       from: "assistant",
-      text: "Hi! I'm the BloodBridge assistant. I can help you use the platform and answer general blood donation questions. What would you like to know?",
+      text: "Hello! I'm BloodBridge AI, the AI chatbot for the BloodBridge platform. Ask me about finding donors, creating donation requests, or general blood-donation information.",
     },
   ]);
 
@@ -162,12 +162,12 @@ export default function ChatbotWidget() {
 
   const statusText =
     mode === "gemini"
-      ? "AI assistant"
+      ? "Gemini AI connected"
       : mode === "guidance"
-        ? "Help assistant"
+        ? "Built-in guidance mode"
         : mode === "unavailable"
-          ? "Connection issue"
-          : "Connecting…";
+          ? "Connection unavailable"
+          : "Checking connection…";
 
   const isAvailable = mode === "gemini" || mode === "guidance";
 
@@ -193,7 +193,9 @@ export default function ChatbotWidget() {
                 </span>
                 <span className="min-w-0">
                   <span id="bloodbridge-chat-title" className="block truncate text-base font-extrabold">BloodBridge AI</span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-xs text-white/80">
+                  <span className="mt-0.5 flex items-center gap-1.5 text-xs text-white/85">
+                    <span className="font-bold tracking-wide">AI CHATBOT</span>
+                    <span aria-hidden="true">·</span>
                     <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-300" : mode === "checking" ? "animate-pulse bg-amber-200" : "bg-rose-200"}`} />
                     {statusText}
                   </span>
@@ -211,7 +213,7 @@ export default function ChatbotWidget() {
 
             <div className="flex shrink-0 items-center gap-2 border-b border-[var(--border)] bg-[var(--surface-secondary)]/65 px-4 py-2.5 text-xs text-[var(--muted)] sm:px-5">
               <Sparkles size={14} className="text-[var(--primary)]" />
-              Ask about BloodBridge or general blood donation information.
+              Your AI chatbot for BloodBridge support and general blood-donation information.
             </div>
 
             <div
@@ -315,24 +317,29 @@ export default function ChatbotWidget() {
             ref={launcherRef}
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open BloodBridge AI chat"
+            aria-label="Open BloodBridge AI chatbot"
             aria-controls="bloodbridge-chat-panel"
             aria-expanded={open}
-            title="Chat with BloodBridge AI"
+            title="Open BloodBridge AI chatbot"
             initial={{ opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 1 }}
-            className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[var(--primary)] text-white shadow-[0_12px_32px_rgba(135,20,38,0.28)] ring-4 ring-[var(--surface)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] hover:shadow-[0_16px_38px_rgba(135,20,38,0.34)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]"
-            whileTap={{ scale: 0.96 }}
+            className="group relative flex min-h-14 items-center gap-3 rounded-full bg-[var(--primary)] py-2 pl-2.5 pr-4 text-white shadow-[0_12px_32px_rgba(135,20,38,0.28)] ring-4 ring-[var(--surface)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] hover:shadow-[0_16px_38px_rgba(135,20,38,0.34)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]"
+            whileTap={{ scale: 0.97 }}
           >
-            <MessageCircle size={23} strokeWidth={2.1} />
-            <span
-              className={`absolute right-0 top-0 h-3.5 w-3.5 rounded-full border-[3px] border-[var(--surface)] ${isAvailable ? "bg-emerald-400" : mode === "checking" ? "animate-pulse bg-amber-300" : "bg-rose-400"}`}
-              aria-hidden="true"
-            />
-            <span className="pointer-events-none absolute bottom-[calc(100%+0.75rem)] right-0 w-max max-w-[min(16rem,calc(100vw-2rem))] translate-y-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-left text-xs font-semibold text-[var(--foreground)] opacity-0 shadow-xl transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-              Chat with BloodBridge AI
-              <span className="mt-0.5 block text-[10px] font-normal text-[var(--muted)]">Help with donors and the platform</span>
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+              <Bot size={22} strokeWidth={2} />
+              <span
+                className={`absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-[var(--primary)] ${isAvailable ? "bg-emerald-300" : mode === "checking" ? "animate-pulse bg-amber-200" : "bg-rose-200"}`}
+                aria-hidden="true"
+              />
+            </span>
+            <span className="min-w-0 text-left">
+              <span className="block text-sm font-extrabold leading-5">BloodBridge AI</span>
+              <span className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/80">
+                <Sparkles size={11} />
+                AI Chatbot
+              </span>
             </span>
           </motion.button>
         )}
