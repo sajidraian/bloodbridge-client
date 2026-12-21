@@ -170,17 +170,21 @@ The theme preference is local to the current browser; it is not an account setti
 
 > Funding is restricted to **Stripe test mode**. Do not use live payment credentials for development or assignment testing.
 
-### BloodBridge AI chat
+### BloodBridge AI chatbot
 
-- A small circular floating launcher stays at the bottom-right across the application; it does not add a large section to the homepage or push page content down.
-- The launcher uses an availability indicator and a short hover/focus label, and remains accessible by keyboard and screen readers.
+**BloodBridge AI** is the name of the website's built-in AI chatbot. It is a BloodBridge-branded assistant, not a ChatGPT link or an external chat service.
+
+- A compact floating **BloodBridge AI · AI Chatbot** launcher stays at the bottom-right across the application and does not take up homepage content space.
+- The opened chat window is also clearly branded **BloodBridge AI**, with an **AI CHATBOT** label and a live service/provider status.
 - Desktop opens a compact, anchored chat panel; small phones use a near-full-screen panel with mobile safe-area spacing.
+- The welcome message identifies the assistant as BloodBridge AI and explains the kinds of questions it supports.
+- The panel explains that it helps with BloodBridge website support and general blood-donation information.
 - Opening the chat focuses the message field; closing it or pressing Escape returns focus to the launcher.
-- Suggested starter questions, typing feedback, service status, and clear unavailable/fallback states are included.
+- Suggested questions, typing feedback, service status, and clear unavailable/fallback states are included.
 - Questions and answers can be written in Bangla or English.
+- When GEMINI_API_KEY is configured on the backend, BloodBridge AI uses the configured Gemini model. Otherwise, it switches to built-in BloodBridge guidance and labels that mode clearly.
 - Recent conversation context is sent for follow-up questions (up to eight messages, further size-limited by the backend).
-- Optional Gemini-powered answers fall back to built-in BloodBridge guidance when Gemini is not configured or available.
-- The assistant explains supported website flows and general blood-donation information; it cannot perform account actions, contact donors, diagnose, determine personal donation eligibility, prescribe treatment or decide transfusion compatibility.
+- The chatbot explains supported website flows and general blood-donation information; it cannot perform account actions, contact donors, diagnose, determine personal donation eligibility, prescribe treatment or decide transfusion compatibility.
 
 ### Interface and accessibility
 
