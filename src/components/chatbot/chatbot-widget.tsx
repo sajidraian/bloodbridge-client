@@ -55,7 +55,20 @@ export default function ChatbotWidget() {
         return response.json();
       })
       .then((result) => {
-        setMode(result.configured && result.mode === "gemini" ? "gemini" : "guidance");
+        if (
+          result.assistantName !== "BloodBridge AI" ||
+          result.assistantType !== "AI chatbot"
+        ) {
+          throw new Error("BloodBridge AI chatbot service identity could not be verified.");
+        }
+
+        setMode(
+          result.mode === "gemini" && result.provider === "Gemini"
+            ? "gemini"
+            : result.mode === "knowledge-base"
+              ? "guidance"
+              : "unavailable"
+        );
       })
       .catch((error: unknown) => {
         if (error instanceof Error && error.name === "AbortError") return;
@@ -128,6 +141,13 @@ export default function ChatbotWidget() {
             ? result.message || "You've sent several messages. Please try again in a few minutes."
             : result.message || "The assistant is temporarily unavailable. Please try again."
         );
+      }
+
+      if (
+        result.assistantName !== "BloodBridge AI" ||
+        result.assistantType !== "AI chatbot"
+      ) {
+        throw new Error("The BloodBridge AI chatbot response could not be verified. Please try again.");
       }
 
       const assistantMessageId = nextMessageId.current++;
