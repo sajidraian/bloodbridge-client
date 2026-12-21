@@ -28,7 +28,7 @@ const suggestions = [
 ];
 
 function renderInlineText(text: string): ReactNode[] {
-  return text.split(/(\\*\\*.*?\\*\\*)/g).map((part, index) => {
+  return text.split(/(\*\*.*?\*\*)/g).map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return <strong key={index} className="font-bold">{part.slice(2, -2)}</strong>;
     }
@@ -37,9 +37,9 @@ function renderInlineText(text: string): ReactNode[] {
 }
 
 function renderAssistantMessage(text: string): ReactNode[] {
-  // Gemini may return escaped Markdown markers such as \\*\\*bold\\*\\*.
-  const normalized = text.replace(/\\\\\\*/g, "*").replace(/\\\\_/g, "_").trim();
-  const lines = normalized.split(/\\r?\\n/);
+  // Gemini may return escaped Markdown markers such as \*\*bold\*\*.
+  const normalized = text.replace(/\\\*/g, "*").replace(/\\_/g, "_").trim();
+  const lines = normalized.split(/\r?\n/);
   const blocks: ReactNode[] = [];
   let paragraph: string[] = [];
   let orderedItems: string[] = [];
@@ -69,7 +69,7 @@ function renderAssistantMessage(text: string): ReactNode[] {
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
-    const numberedItem = line.match(/^\\d+[.)]\\s+(.+)$/);
+    const numberedItem = line.match(/^\d+[.)]\s+(.+)$/);
 
     if (!line) {
       flushParagraph();
